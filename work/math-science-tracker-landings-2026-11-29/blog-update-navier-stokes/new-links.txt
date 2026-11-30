@@ -1,0 +1,10 @@
+https://arxiv.org/abs/2609.10262
+https://arxiv.org/abs/2609.35406v3
+https://arxiv.org/abs/2610.08144
+https://arxiv.org/abs/2611.06869
+https://arxiv.org/pdf/2610.08144v1
+https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/formalization.yaml
+https://github.com/openai/NavierStokesAndEuler/tree/f9e8bc5b38b6e212696e8a30e3e91517af887bbd
+https://kingy.ai/mathematics-science-breakthrough-tracker/records/math-navier-stokes-forced-blowup-openai-2026/
+https://www.claymath.org/millennium/navier-stokes-equation/
+https://www.siam.org/publications/siam-news/articles/openai-s-navier-stokes-construction-what-c-infty-forcing-changes/
