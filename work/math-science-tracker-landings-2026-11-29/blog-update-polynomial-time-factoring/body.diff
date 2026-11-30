@@ -1,0 +1,23 @@
+--- current (rendered)
++++ candidate (rendered)
+@@ -1,2 +1,2 @@
+-<p>As of November 22, 2026, Kingy.ai found no publicly verified classical polynomial-time algorithm for integer factoring. The rumor says researchers might be close. It offers no evidence that AI discovered such a method.</p>
++<p>As of November 29, 2026, Kingy.ai found no publicly verified classical polynomial-time algorithm for integer factoring. The rumor says researchers might be close. It offers no evidence that AI discovered such a method. Google’s Cogentic manuscripts, released on November 25, claim new proven bounds that are faster than earlier proofs but still short of polynomial time; <a href="#google-cogentic-factoring-manuscripts">see the update below</a>.</p>
+ 
+@@ -29,2 +29,7 @@
+ 
++<h2 id="google-cogentic-factoring-manuscripts">Update: Google’s Cogentic factoring manuscripts</h2>
++<p>On November 25, Google Research released two manuscripts that it says were produced entirely by Cogentic, an agentic system running on Gemini 4, with no human input after the initial prompt. The <a href="https://github.com/google-research/google-research/blob/3f540f420bfae7e6ce48365a68d0ae003feb2f87/cogentic_research_papers/integer_factorization/README.md">first manuscript</a> claims a zero-error randomized algorithm that completely factors every integer N in expected time L<sub>N</sub>[1/3, 105], with no unproven hypotheses. The <a href="https://github.com/google-research/google-research/blob/3f540f420bfae7e6ce48365a68d0ae003feb2f87/cogentic_research_papers/deterministic_factoring_l34/README.md">second</a> claims a deterministic algorithm that finds a nontrivial factor in exp(3 (ln N)<sup>3/4</sup>) bit operations.</p>
++
++<p>Neither claim is polynomial time. Both are subexponential bounds, so the answer to this article’s question is unchanged. If correct, the first would give a full proof at the same one-third exponent that the number field sieve reaches only heuristically. Its constant of 105 is far above the sieve’s roughly 1.92, so the proven method would be much slower at real key sizes. Neither manuscript reports an implementation or a factored challenge number, and Google says the Lean formalizations will be released later. Kingy found no independent assessment. Our <a href="https://kingy.ai/mathematics-science-breakthrough-tracker/records/math-cogentic-randomized-integer-factoring-2026/">breakthrough tracker’s record of the Cogentic claims</a> explains each result, and our <a href="https://kingy.ai/blog/cryptography-incident-review-group/">review of the RSA-2048 rumor</a> covers the separate claim of a practical break, including Scott Aaronson’s correction that what he had heard fell well short of polynomial-time factoring.</p>
++
+ <h2 id="what-would-a-breakthrough-mean-for-rsa">What would a breakthrough mean for RSA?</h2>
+@@ -48,4 +53,7 @@
+ 
++<h2 id="update-log">Update log</h2>
++<p><strong>November 29, 2026:</strong> Added Google’s Cogentic factoring manuscripts and changed the as-of date. The rest of the article is unchanged from November 22.</p>
++
+ <h2 id="sources-and-further-reading">Sources and further reading</h2>
+-<p>The original reports by <a href="https://cognition.com/blog/factoring-rsa-260">Eric Lu</a> and <a href="https://saweis.net/posts/rsa-896.html">Stephen A. Weis</a> describe the challenge computations. <a href="https://arxiv.org/html/2611.10202v1#S4.SS5">Section 4.5 of DeepMind’s preprint</a> gives the exact breakdown of the 68-bit experiment. <a href="https://arxiv.org/abs/quant-ph/9508027">Shor’s paper</a> gives the quantum result.</p>
++<p>The original reports by <a href="https://cognition.com/blog/factoring-rsa-260">Eric Lu</a> and <a href="https://saweis.net/posts/rsa-896.html">Stephen A. Weis</a> describe the challenge computations. <a href="https://arxiv.org/html/2611.10202v1#S4.SS5">Section 4.5 of DeepMind’s preprint</a> gives the exact breakdown of the 68-bit experiment. <a href="https://arxiv.org/abs/quant-ph/9508027">Shor’s paper</a> gives the quantum result. Google Research’s READMEs for the <a href="https://github.com/google-research/google-research/blob/3f540f420bfae7e6ce48365a68d0ae003feb2f87/cogentic_research_papers/integer_factorization/README.md">randomized</a> and <a href="https://github.com/google-research/google-research/blob/3f540f420bfae7e6ce48365a68d0ae003feb2f87/cogentic_research_papers/deterministic_factoring_l34/README.md">deterministic</a> Cogentic manuscripts state those claims and their AI attribution.</p>
+ 
