@@ -1,0 +1,52 @@
+[
+  {
+    "id": 932457,
+    "url": "https://kingy.ai/blog/openai-math-722-manuscripts-results-proofs-compute-costs/",
+    "featured_media": 932458,
+    "before_raw_sha256": "b1a8e79a07e8bba368002319d14fd8f85170ce620e39930c66c08d6e778862a7",
+    "candidate_content_sha256": "cc65c9d2e22dc7b176bbf324005555753149c31d9c54e422493a3be99fcf41d4",
+    "diff_sha256": "d577bd910f920d4211b1c6e4f36ec1e4b077a612dec0c53360a23834bbcf511b",
+    "payload_sha256": "513891f1617afedad71b046aefa9073a1a9da5adb17a2a7d3a2506c27edad338",
+    "rationale": "Connects the snapshot\u2019s proposed result-by-result scrutiny to a current status resource."
+  },
+  {
+    "id": 935479,
+    "url": "https://kingy.ai/blog/openai-scientific-discoveries-ai-research/",
+    "featured_media": 935478,
+    "before_raw_sha256": "77f2b22941764020e25a30c9e33f164858c3c7c5447e80da1a115383c35515c2",
+    "candidate_content_sha256": "716723acd5a273fc1dfc3e989c22aad8dc97716b6a4bfde355ca461a9f8ecdd2",
+    "diff_sha256": "03420af82c100a3cf05e4206e33dae929a113ad1db49638dabf7d69577c699d3",
+    "payload_sha256": "97ca44547701863e3f74d6e2568c2a7bdec05cebc1f69728d2c221e8878f6f17",
+    "rationale": "Follows the article\u2019s dated independent-review finding without changing it."
+  },
+  {
+    "id": 932488,
+    "url": "https://kingy.ai/blog/openai-math-proof-test-local-memory-limit/",
+    "featured_media": 932487,
+    "before_raw_sha256": "6cb1edfac86e8d2856701b5e631923e20b76abc3cec82c684721e89691bf03c6",
+    "candidate_content_sha256": "09aa980cfeee1f18550924ac624d40f142e1e7d5af9ba487b81aceeafc974b08",
+    "diff_sha256": "305a44d5ca6051044eca39522b804b309be62aef6cf7596d319b76b33d0cbf35",
+    "payload_sha256": "12b8fc9fb62e254ab769767e1c9584f77934440157dabd9919789de0b6835732",
+    "rationale": "Separates the current status resource from the bounded historical pilot."
+  },
+  {
+    "id": 932472,
+    "url": "https://kingy.ai/blog/openai-vs-google-deepmind-mathematics-verification-compute/",
+    "featured_media": 932471,
+    "before_raw_sha256": "2be68d9285e52e5a1aa99a7f8f8119a5f50ec49b9acda92b25e6477c560d91fc",
+    "candidate_content_sha256": "0a497e5fde149ca468277239b9e6eab71c2fbf2e4595e86ada59b41b2eb8ab03",
+    "diff_sha256": "894d770757e82528e79c64ab55d557fc6123ff8ebaf510b8c5d50255a2462103",
+    "payload_sha256": "24461e6b4c0b5ac386807c02e6ae33647b3600dd21a1ab9d865789152d492024",
+    "rationale": "Places current status context beside the discussion of independent scrutiny."
+  },
+  {
+    "id": 932655,
+    "url": "https://kingy.ai/blog/terence-tao-ai-math-backlash-gatekeeping/",
+    "featured_media": 932654,
+    "before_raw_sha256": "5a41a1411d6d64d565fa0a580296dbd7e7ed652cff7c36c752516df68b271af6",
+    "candidate_content_sha256": "c309ce7330d44779276ce5a3e2496300469e84538ee5ae6faf325c4556da2e42",
+    "diff_sha256": "a7cf77a96f6f0ee0ba355f4d2c4c398a23d155e4028f0958c304cac7ca7646a7",
+    "payload_sha256": "1d484bafb86f15cbed74d1b3d80c2ecdc575d28e254fc98b062dc9ff8834d167",
+    "rationale": "Adds a status follow-up while preserving the opinion article\u2019s precise pilot limitations."
+  }
+]

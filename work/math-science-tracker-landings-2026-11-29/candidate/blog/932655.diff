@@ -1,0 +1,10 @@
+--- 932655-before
++++ 932655-candidate
+@@ -92,6 +92,7 @@
+ <p>A formal proof establishes a statement within a specified logical environment. It does not automatically establish novelty, appropriate attribution, the accuracy of an informal manuscript’s explanation, or the usefulness of the result. Those require additional assessment.</p>
+ <p>That distinction should make the debate more exact. It is possible to have strong evidence for formal correctness and still have work to do on interpretation. Conversely, an impressive informal argument can remain unverified despite sounding persuasive.</p>
+ <p>Kingy.ai’s <a href="https://kingy.ai/blog/openai-math-proof-test-local-memory-limit/">earlier local proof-checking pilot</a> illustrates the limits of a bounded check. The Abhyankar–Sathaye formal target received Lean-kernel acceptance twice. Affine Bernstein and Pi Exponent each reached a 7 GiB memory cap twice without a proof verdict. No human mathematician reviewed whether the formal statements matched the manuscripts.</p>
++<p>For current follow-up on reported mathematical claims, the <a href="https://kingy.ai/mathematics-science-breakthrough-tracker/">Mathematics and Science Breakthrough Tracker</a> records claim status alongside source links. The pilot above remains limited to its stated targets and conditions.</p>
+ <p>That gives evidence for one selected formal target under the recorded conditions. It cannot validate the entire release. The four resource-limited runs also cannot be described as four rejected proofs. Reporting those distinctions makes a claim more useful to the next investigator.</p>
+ <p>Better tools can let more people participate in this process. Independent checking should become easier, reproducible and affordable. An association that wants to protect mathematical trust could help establish shared checking infrastructure, without promising that automation removes the need for expert judgment.</p>
+ 

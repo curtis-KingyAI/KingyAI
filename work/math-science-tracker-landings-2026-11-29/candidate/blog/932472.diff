@@ -1,0 +1,10 @@
+--- 932472-before
++++ 932472-candidate
+@@ -51,6 +51,7 @@
+ 
+ <h2 id="assessment">What would make the comparison more decisive?</h2>
+ <p data-sources="S13 S14">Independent scrutiny is still central. The Advisory Group on Mathematics and Artificial Intelligence explicitly says its advisory role does not endorse OpenAI's process or judge the impact of the results. Its responsible-release recommendations ask for model identities, prompts, reasoning summaries, time and estimated computation cost, along with formalization status and information about problem selection and failures. <a href="https://agmai.org/statement-oct6/">October 6 statement</a>; <a href="https://agmai.org/general-sep29/">responsible-release recommendations</a>.</p>
++<p>For a current follow-up on reported mathematical claims and their status, see the <a href="https://kingy.ai/mathematics-science-breakthrough-tracker/">Mathematics and Science Breakthrough Tracker</a> and its source links.</p>
+ <p>For an individual claim, the most useful evidence would connect an exact manuscript version to a precise theorem statement, a documented checking outcome, a specialist assessment of scope and novelty, and an account of the human and computational work. This would let readers distinguish a promising candidate from a checked formal target and from a result accepted into the research literature.</p>
+ <p>OpenAI's artifacts make selected formal checks a useful next investigation. DeepMind's records make its generation, selection and human review more inspectable in the reported projects. A capability winner would require a separate evaluation on shared problems. The next useful Kingy test is to select a small set of released formal targets, state the selection rule, run the documented checks and publish the outcomes at their exact scope.</p>
+ 

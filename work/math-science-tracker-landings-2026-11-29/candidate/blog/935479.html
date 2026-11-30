@@ -1,0 +1,373 @@
+<p>AI-generated research has reached a difficult and consequential stage: specialists now have to decide what to do with substantial mathematical arguments that a machine can produce before the wider scientific community has understood them.</p>
+
+<p><a href="https://openai.com/index/building-scientific-understanding-with-academic-communities/">OpenAI’s October 26 announcement</a> claims advances in all-dimensional local smoothing, a refutation of the Exponential Time Hypothesis, and existence results for certain interacting four-dimensional quantum field theories. The company presents the output as raw research data. Public manuscripts and formalization notes make some claims inspectable; their correctness, interpretation and significance still require scrutiny.</p>
+
+<p>The strongest reason to pay attention is the kind of work involved. These claims concern relationships between waves and geometry, the computational difficulty of finding solutions, and the mathematical foundations of particle physics. If the results withstand scrutiny, their value would include new ways to reason about entire classes of problems.</p>
+
+<p>There are different levels of evidence here. We examined public manuscripts, formalization scope notes and supporting documentation, and checked the scientific background. We did not independently rebuild the Lean proofs or certify the theorems. That distinction matters throughout this article.</p>
+
+<p><a href="https://x.com/danintheory/status/2114833682469122314">Dan Roberts’s accompanying X post</a> points readers to the same announcement. We could access its text only through a third-party mirror. Roberts is an OpenAI researcher, as his <a href="https://danintheory.com/">own website</a> explains. His post is dissemination by someone inside the company, rather than an additional independent evaluation.</p>
+
+<nav aria-label="Article contents">
+<p>In this article:</p>
+<ul>
+<li><a href="#october-26-update">October 26 update: release timeline and review status</a></li>
+<li><a href="#three-results">The three results and their evidence</a></li>
+<li><a href="#waves-geometry">Local smoothing, Kakeya and the geometry of waves</a></li>
+<li><a href="#eth-computing">The Exponential Time Hypothesis and the limits of computation</a></li>
+<li><a href="#quantum-fields">Quantum field theory, existence and the mass gap</a></li>
+<li><a href="#formal-verification">What formal verification can establish</a></li>
+<li><a href="#academic-process">The disagreement over releasing AI research</a></li>
+<li><a href="#ai-changing">How AI is changing the work of science</a></li>
+<li><a href="#next-evidence">The evidence that should come next</a></li>
+</ul>
+</nav>
+
+<h2 id="october-26-update">October 26 update: release timeline and review status</h2>
+
+<p>The <a href="https://github.com/openai/math/blob/7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a/history.md">October 26 repository release</a> contains the public local-smoothing and ETH manuscripts and their Lean artifacts. This update records that release at a fixed source revision and separates the announcement date from the dates of the underlying work. All four claims below belong to the October 26 announcement covered here.</p>
+
+<figure class="wp-block-table">
+<table>
+<caption><a href="https://openai.com/index/building-scientific-understanding-with-academic-communities/">OpenAI’s reported timeline</a>; all dates are in 2026</caption>
+<thead><tr><th scope="col">Claim</th><th scope="col">Natural-language output</th><th scope="col">Lean formalization reported complete</th></tr></thead>
+<tbody>
+<tr><th scope="row">ETH refutation</th><td>October 16</td><td>October 17</td></tr>
+<tr><th scope="row">All-dimensional local smoothing</th><td>October 18</td><td>October 19</td></tr>
+<tr><th scope="row">Pure Yang–Mills existence</th><td>September 9</td><td>October 16</td></tr>
+<tr><th scope="row">QCD existence</th><td>September 18</td><td>No separate completion date specified</td></tr>
+</tbody>
+</table>
+</figure>
+
+<p>These are company-reported dates. The October 16 physics formalization date applies to Yang–Mills existence; OpenAI does not separately specify one for QCD or the Standard Model completion. The physics group is preparing its own writeup while withholding the AI-produced artifacts, according to the <a href="https://openai.com/index/building-scientific-understanding-with-academic-communities/">announcement</a>.</p>
+
+<p>The <a href="https://github.com/openai/math/blob/7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a/history.md">same release history</a> records fixes to some Comparator configurations and improvements to some Lean formalizations. Readers comparing verification reports should check which repository version each report examined.</p>
+
+<p>In the sources reviewed for this update, we did not locate a completed independent evaluation of these three headline claims. We did not run the Lean checking procedure.</p>
+<p>For a current follow-up to the claims discussed here, see the <a href="https://kingy.ai/mathematics-science-breakthrough-tracker/">Mathematics and Science Breakthrough Tracker</a> for reported status and supporting sources.</p>
+
+<h2 id="three-results">Three results, with different evidence behind them</h2>
+
+<p>The two public research packages give readers something concrete to inspect. They contain statements, arguments and formalization documentation. A specialist can compare the advertised conclusion with the actual mathematics, investigate the dependencies and attempt to reproduce the checking procedure.</p>
+
+<figure class="wp-block-table">
+<table>
+<caption>The scientific questions and the public evidence examined for this article</caption>
+<thead><tr><th scope="col">Area</th><th scope="col">Central question</th><th scope="col">Evidence available to readers</th></tr></thead>
+<tbody>
+<tr><th scope="row">Harmonic analysis</th><td>How strongly can waves concentrate, and what does that imply about geometry?</td><td>A <a href="https://github.com/openai/math/blob/main/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/paper.pdf">local smoothing manuscript</a> and <a href="https://github.com/openai/math/blob/main/lean/docs/079.md">Lean scope documentation</a>.</td></tr>
+<tr><th scope="row">Computational complexity</th><td>Must 3-SAT require exponential time in its number of variables?</td><td>An <a href="https://github.com/openai/math/blob/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf">ETH manuscript</a> and a <a href="https://github.com/openai/math/blob/main/lean/docs/378.md">formalization scope with a distinct quantitative bound</a>.</td></tr>
+<tr><th scope="row">Mathematical physics</th><td>Can interacting quantum fields be constructed with complete mathematical control?</td><td>The announcement and the established background problem; the new physics artifacts were unavailable for this review.</td></tr>
+</tbody>
+</table>
+</figure>
+
+<p>These subjects have a useful feature in common. Their questions have precise meanings, even when their answers are extremely hard to find. A claimed algorithm can be evaluated against a running-time statement. A claimed theorem can be compared with a formal proposition. A claimed construction of a physical theory can be checked against specified mathematical requirements.</p>
+
+<p>Precision creates an opportunity for AI research. It also creates an obligation for reporting. A small change in a theorem’s assumptions can separate a major advance from a different, narrower result. The rest of the article explains those assumptions because they determine the significance.</p>
+
+<h2 id="waves-geometry">Local smoothing and the geometry of waves</h2>
+
+<h3 id="wave-focusing">Why a wave’s worst instant can be misleading</h3>
+
+<p>Imagine several ripples arriving at the same place. Their peaks can briefly reinforce one another, producing a larger disturbance than any one ripple would create alone. At another moment, the same waves may be spread out or may cancel in part. A description based only on the most concentrated instant can therefore look very different from one based on a stretch of time.</p>
+
+<p>This illustration helps explain the local smoothing question. Mathematicians want to control the concentration of solutions to wave equations using information about the initial wave. They also want to know how much the control improves when they average over time.</p>
+
+<p>The established two-dimensional result by Larry Guth, Hong Wang and Ruixiang Zhang concerns sharp local smoothing estimates for the wave equation in two spatial dimensions. Their paper appeared in <a href="https://annals.math.princeton.edu/2020/192-2/p06">Annals of Mathematics in 2020</a>. The distinction between spatial dimension and time is useful: a wave evolving on a plane has two spatial dimensions, with time supplying a separate variable.</p>
+
+<p>Moving to higher dimensions changes the possible arrangements of interacting waves. More directions mean more ways for wave packets to overlap. A proof that controls concentration in one dimension count may depend on geometry that no longer works in another. A result valid for every spatial dimension would therefore do more than add another case to a list.</p>
+
+<p>To describe concentration, mathematicians use norms. A norm assigns a size to a function, but different norms emphasize different behavior. An average-sensitive norm may tolerate a very high peak if the peak occupies very little space or time. A norm that emphasizes large values penalizes that same peak more heavily.</p>
+
+<p>Regularity describes another part of the problem. A wave with rapid fine-scale oscillations can be harder to control than a smooth wave of similar overall size. Sobolev norms incorporate this control of oscillation through derivatives or their frequency-space equivalents. In an estimate, the amount of regularity required is part of the result, rather than a technical decoration.</p>
+
+<h3 id="smoothing-scope">What the public statement covers</h3>
+
+<p>The <a href="https://github.com/openai/math/blob/main/lean/docs/079.md">published formalization scope</a> describes Euclidean half-wave estimates in every dimension <em>n</em> ≥ 2, for 2 ≤ <em>p</em> &lt; ∞. The initial-data Sobolev order is:</p>
+
+<p><code>s = max(0, (n − 1)/2 − n/p) + ε</code></p>
+
+<p>Here ε can be any positive number; at <em>p</em> = 2, the scope permits zero. It also lists Bochner–Riesz, spherical extension, square-function and Kakeya conclusions in specified ranges. These qualifications should remain attached to the claim. Arbitrarily small positive loss is different from a fully lossless endpoint, and Euclidean space is a specified setting.</p>
+
+<p>The formula is useful even for readers who will never use it. It shows that “proving local smoothing” means identifying a quantitative threshold. Researchers care about how close the estimate gets to the boundary permitted by concentrated examples. A weaker estimate can still be useful, but it may fail to yield the consequences that make the sharp threshold important.</p>
+
+<p>The <a href="https://github.com/openai/math/blob/main/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/paper.pdf">October 25 manuscript</a> claims the Euclidean local smoothing conjecture and derives further analysis and geometry results. Its proposed approach introduces auxiliary flows and an auxiliary partial differential equation into the argument. Those are mathematical devices for obtaining estimates. They should not be presented as newly discovered laws of nature. The paper’s restriction conclusions concern the interior of conjectured ranges, which also rules out an indiscriminate claim that every endpoint problem has been settled.</p>
+
+<h3 id="kakeya-dimension">Why Kakeya is about dimension rather than ordinary volume</h3>
+
+<p>A Kakeya set contains a unit line segment in every direction. It is a deceptively simple requirement. One can slide the segments around, arrange substantial overlap and ask how small the resulting set can be.</p>
+
+<p>Larry Guth’s <a href="https://arxiv.org/html/2604.03416v1">survey of the Kakeya problem</a> explains why the relevant notion of size requires care. Besicovitch constructions allow sets with the directional requirement and <a href="https://terrytao.wordpress.com/2009/05/11/recent-progress-on-the-kakeya-conjecture/">zero ordinary measure</a>, as Terence Tao’s exposition makes explicit. The dimension conjecture concerns the more refined question of full dimension. Thin tubes around line segments let researchers translate directional geometry into quantitative overlap problems.</p>
+
+<p>Ordinary volume and dimension answer different questions. Volume asks how much space a set occupies according to a familiar measure. Dimension probes how its structure behaves as the measurement scale changes. A set can occupy zero ordinary volume while still having the full ambient Hausdorff dimension. Treating those as interchangeable would make the claimed result sound as though it contradicted constructions that the theory already accommodates.</p>
+
+<p>In three dimensions, Hong Wang and Joshua Zahl’s <a href="https://arxiv.org/abs/2502.17655">2025 paper</a> established that every Kakeya set has Hausdorff and Minkowski dimension three. That is an essential part of the history. Any new all-dimensional result should be understood alongside the human work that settled the three-dimensional case.</p>
+
+<p>The connection with waves becomes easier to see when each segment is thickened into a narrow tube. A tube can represent a localized wave packet moving in a particular direction. Many differently directed tubes passing through a small region resemble many wave packets concentrating there. Estimates about one arrangement can supply information about the other.</p>
+
+<p>This is why an advance in harmonic analysis can produce consequences in geometry without an unrelated second miracle. Different problems can encode a shared obstacle. Finding a useful representation of that obstacle can make several previously separate-looking questions move together.</p>
+
+<h3 id="smoothing-significance">What would make this result scientifically valuable</h3>
+
+<p>The first layer of value would be the statement itself: researchers could use the estimate as an input to later arguments. The second would be the method. If mathematicians can extract a reusable principle from the auxiliary construction, that principle might help with problems whose exact statements never appeared in the original manuscript.</p>
+
+<p>Those are different kinds of progress. A large formal development can certify a particular conclusion while leaving its useful ideas difficult to locate. A shorter conceptual explanation might then become a major contribution because it tells other researchers which parts of the machinery can be adapted.</p>
+
+<p>That possible next step deserves attention when evaluating AI-generated mathematics. Counting solved statements measures one output. Understanding why they are true, how their methods relate to earlier work and where they can be extended measures a different output. A scientific community needs both.</p>
+
+<h2 id="eth-computing">The Exponential Time Hypothesis and the limits of computation</h2>
+
+<h3 id="sat-basics">Finding a solution, checking it and counting every solution</h3>
+
+<p>A Boolean variable has two values: true or false. A formula can combine variables with operations such as AND, OR and NOT. Satisfiability asks whether any assignment of those values makes the complete formula true.</p>
+
+<p>Consider this small illustration:</p>
+
+<p><code>(x OR y OR NOT z) AND (NOT x OR y OR w)</code></p>
+
+<p>Each parenthesized expression is a clause. Every clause must be true, because the outer operation is AND. Such an AND of clauses is called conjunctive normal form, or CNF. In <em>k</em>-CNF, each clause has at most <em>k</em> literals, meaning variables or their negations. Setting <em>y</em> to true satisfies both clauses regardless of the other three variables. A solver could therefore find a valid assignment quickly in this particular example.</p>
+
+<p>That example does not describe the worst case. Large formulas can contain constraints that interact in complicated ways. Assigning one variable can help one clause while making another harder to satisfy. Checking a complete proposed assignment is straightforward; finding one without already knowing it can be much harder.</p>
+
+<p>The <a href="https://www.claymath.org/millennium/p-vs-np/">Clay Mathematics Institute’s description of P versus NP</a> centers on the distinction between efficiently checking a proposed solution and efficiently finding one. The ETH question is more specific. It concerns how much time a particular kind of satisfiability problem requires as the number of variables grows.</p>
+
+<p>There is also a stronger task than answering yes or no. A counting algorithm asks how many assignments satisfy the formula. In the illustration above, knowing that at least one assignment exists settles satisfiability, but it does not reveal the total. An exact count of zero means unsatisfiable; a positive exact count means satisfiable.</p>
+
+<h3 id="exponential-subexponential">What “subexponential” means</h3>
+
+<p>The original work by Russell Impagliazzo and Ramamohan Paturi formulates exponential-time hypotheses for satisfiability. In the usual ETH framing, 3-SAT does not admit a subexponential-time algorithm in the number of variables. The hypothesis concerns a worst-case asymptotic limitation, rather than a statement that every practical instance is difficult. See their <a href="https://cseweb.ucsd.edu/~paturi/myPapers/pubs/ImpagliazzoPaturi_2001_jcss.pdf">2001 paper</a>.</p>
+
+<p>Three growth patterns help explain the issue. A polynomial such as <em>n</em><sup>3</sup> grows much more slowly, eventually, than an exponential such as 2<sup><em>n</em></sup>. A function such as 2<sup>√<em>n</em></sup> sits between them: it is subexponential, yet it eventually grows faster than every fixed power of <em>n</em>.</p>
+
+<p>The notation 2<sup>o(<em>n</em>)</sup> captures the relevant idea. Divide the exponent by <em>n</em>; the ratio tends to zero as <em>n</em> grows. For √<em>n</em>, that ratio is 1/√<em>n</em>. For a fixed positive multiple of <em>n</em>, it remains a positive constant.</p>
+
+<p>These examples illustrate growth classes. They are not performance measurements or the running time claimed for the new algorithm. They explain why crossing from exponential to subexponential would alter a complexity-theory assumption even if the resulting procedure were still far too expensive for many real workloads.</p>
+
+<p>It also explains why ETH and P versus NP cannot be collapsed into one headline. A subexponential algorithm may remain superpolynomial. Refuting ETH would therefore leave room for satisfiability to be outside polynomial time. The logical space between “requires a full exponential” and “has a polynomial algorithm” is enormous.</p>
+
+<h3 id="eth-exact-claim">The manuscript and the Lean scope make different quantitative claims</h3>
+
+<p>The <a href="https://github.com/openai/math/blob/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf">revised ETH manuscript</a> claims a deterministic exact-counting algorithm for fixed-width <em>k</em>-CNF formulas, with polynomial space. For <em>n</em> variables and <em>m</em> clauses, its main time bound has a polynomial factor multiplied by an exponential whose exponent is bounded by a constant times <em>n</em> log log <em>n</em> / √log <em>n</em>, with constants allowed to depend on fixed <em>k</em>. A sparse-input bound is sharper. The paper uses algebraic counting methods and explicitly warns against transferring its conclusion to all NP problems through arbitrary polynomial reductions.</p>
+
+<p>The <a href="https://github.com/openai/math/blob/main/lean/docs/378.md">public Lean scope</a> describes a deterministic machine that exactly counts satisfying assignments on canonical encodings. It gives a polynomial input-length factor and an exponent bounded by a constant times <em>n</em>(log log <em>n</em>)<sup>2</sup> / √log <em>n</em>, with polynomial visited tape space. The extra log log factor makes this a weaker quantitative bound than the revised manuscript’s main statement. It is still subexponential and therefore sufficient for the central ETH conclusion, if the formal development and its interpretation check out.</p>
+
+<p>This difference is useful evidence of why readers should inspect formalization scope pages. “There is a Lean proof” does not tell us that every displayed equation, improvement or corollary in a companion paper has the same verification status. A formalization can establish the main qualitative breakthrough while covering a different numerical bound.</p>
+
+<p>The fixed-width condition also matters. The theorem holds with <em>k</em> fixed while the number of variables grows. A dependence hidden in a constant can be acceptable under that convention and become decisive if <em>k</em> also grows. Reporting the result as an unrestricted algorithm for every possible Boolean formula would lose that distinction.</p>
+
+<h3 id="conditional-hardness">Why a false hypothesis would affect so much research</h3>
+
+<p>Complexity research often proceeds conditionally. A researcher may show that a fast algorithm for problem B would imply a fast algorithm for problem A. If A is believed to require a certain amount of time, this supplies evidence that B is hard too.</p>
+
+<p>Impagliazzo, Paturi and Francis Zane studied the relationships between complete problems and subexponential complexity in their <a href="https://cseweb.ucsd.edu/~paturi/myPapers/pubs/ImpagliazzoPaturiZane_2001_jcss.pdf">2001 work</a>. The size of a reduction is central. To preserve a fine-grained time statement, it is not enough that a transformation takes polynomial time; one must also track how much it enlarges the instance.</p>
+
+<p>An illustrative reduction makes the problem visible. Suppose an input of size <em>N</em> becomes a satisfiability instance with <em>N</em><sup>2</sup> variables. Even a hypothetical SAT algorithm taking 2<sup>√<em>n</em></sup> time would then take 2<sup><em>N</em></sup> on the transformed instance. Subexponential in the new variable count has become exponential in the original parameter.</p>
+
+<p>That calculation is why a theorem about one problem’s asymptotic complexity cannot be sprayed across every NP-complete problem. The direction of the reduction, the chosen parameter and the encoding overhead all matter.</p>
+
+<p>If ETH is false, an old theorem of the form “if ETH, then B has no algorithm of this kind” need not contain a mathematical error. The implication can remain valid while its premise no longer supplies a reason to believe the conclusion. Some conclusions may still hold for other reasons; others may invite new algorithmic attacks.</p>
+
+<p>The scientific consequence would be a re-examination of where the evidence for hardness came from. Researchers would separate genuine lower bounds, consequences of other hypotheses and statements supported specifically by ETH. That is a substantial intellectual task even before anyone produces a faster piece of software.</p>
+
+<h3 id="practical-algorithms">What would turn a complexity advance into a useful tool</h3>
+
+<p>Asymptotic analysis asks what happens as inputs become arbitrarily large. A working solver has to run on finite machines and finite instances. The two perspectives complement one another, but neither substitutes for the other.</p>
+
+<p>A new method can have better eventual growth and still lose on every input a current machine can handle. Hidden constants may be large. Polynomial factors may have high degrees. Exact arithmetic can be expensive. Memory movement, data representation and the structure of real inputs can dominate an implementation.</p>
+
+<p>For a practical assessment, researchers would need an implementation, reproducible workloads, comparisons with strong baselines and an account of where the method wins or loses. A result about worst-case complexity would then acquire a second body of evidence about actual use.</p>
+
+<p>There is a productive research opportunity between those stages. A theoretically impractical method can reveal a decomposition or invariant that inspires a practical heuristic. Conversely, a broad asymptotic improvement may have little immediate value for a specific workload. Neither outcome can be inferred from the theorem’s headline alone.</p>
+
+<p>The immediate implication for AI is therefore about research capability and the possible revision of a scientific framework. Claims of instant universal optimization or broken encryption would require separate results and evidence.</p>
+
+<h2 id="quantum-fields">Quantum field theory, existence and the mass gap</h2>
+
+<h3 id="qcd-background">A theory can work extremely well before its foundations are complete</h3>
+
+<p>The <a href="https://home.cern/science/physics/standard-model/">Standard Model</a> describes elementary particles and the strong, weak and electromagnetic interactions. Gravity sits outside it. Quantum chromodynamics, or QCD, describes the strong interaction involving quarks and gluons. This background is established physics, separate from the new announcement.</p>
+
+<p>Quarks combine into hadrons, including protons and neutrons. Gluons participate in the strong interaction, and their own interactions make the theory particularly demanding. CERN’s explanation of <a href="https://home.cern/partons-hadrons/">partons and hadrons</a> provides context for why observations involve composite particles and why relating the underlying description to measured outcomes is substantial work.</p>
+
+<p>Here, four dimensions means four <em>spacetime</em> dimensions: three of space and one of time in the physical description. Gauge fields describe interactions within a symmetry-based framework; for the strong interaction, their quantum excitations are gluons. Quarks belong to the class of matter particles called <a href="https://www.energy.gov/science/doe-explainsbosons-and-fermions">fermions</a>. Pure Yang–Mills theory retains the self-interacting gauge fields without quark matter fields. QCD includes quark fields too, as the <a href="https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf">Jaffe–Witten account</a> explains. The existence questions are related, but they concern different mathematical objects.</p>
+
+<p>These theories are interacting: the fields affect one another, rather than describing independent free waves. In QCD, <a href="https://www.nobelprize.org/prizes/themes/forces/">asymptotic freedom</a> means the interaction weakens at very short distances or high energies. At longer distances it becomes stronger. A rigorous construction must control the complete theory across scales, beyond the regime in which a short-distance approximation is sufficient.</p>
+
+<p>A physical theory can generate successful calculations while still leaving mathematicians dissatisfied with how the complete object has been defined. Those are different standards. Experimental success concerns agreement with observations. Mathematical existence concerns whether the theory can be constructed under precise requirements without depending on uncontrolled steps.</p>
+
+<p>To see the distinction, imagine a sequence of increasingly fine approximations to an object. Every approximation can be well-defined and useful. It does not follow automatically that the sequence converges, that its limit is unique or that the limit retains all the properties one wanted. The limiting argument can be the hardest part.</p>
+
+<p>Michael Douglas’s <a href="https://www.claymath.org/library/annual_report/douglas_quantum_yang_mills.pdf">Clay report on quantum Yang–Mills theory</a> explains the challenge through lattice constructions and continuum limits. One has to obtain the appropriate continuum correlation functions and control the passage from regulated approximations to a theory satisfying mathematical axioms. This is why a rigorous existence theorem would be a foundational achievement even though physicists already use quantum field theories successfully.</p>
+
+<h3 id="physics-claim">What is disclosed, and what remains unavailable</h3>
+
+<p>OpenAI reports existence results for interacting four-dimensional quantum field theories, including QCD and a unified Standard Model completion. It reports Lean formalization of Yang–Mills existence, without extending that statement to every physics claim. David Gross leads a group including Douglas, Arthur Jaffe, Igor Klebanov and Nikita Nekrasov; the new artifacts are withheld while the group develops a writeup. These are <a href="https://openai.com/index/building-scientific-understanding-with-academic-communities/">the company’s disclosures</a>, rather than findings independently established by this article.</p>
+
+<p>That access limitation changes what can responsibly be said. A reader can study the established problem and understand why the claimed result would matter. A reader cannot yet perform the same inspection of the new argument that is possible for the public mathematics and computer science packages.</p>
+
+<p>The involvement of experienced researchers is relevant to the review process. It does not supply a substitute for their eventual mathematical conclusions. A scientist agreeing to examine a claim and a scientist publicly certifying its correctness are different events.</p>
+
+<p>The phrase “Standard Model completion” also requires restraint. A mathematically consistent construction of a proposed completion would establish properties of that construction. It would still require physical evidence to show that nature follows the proposed theory. Mathematical rigor cannot choose an empirically correct theory by itself.</p>
+
+<h3 id="mass-gap">Existence is one part of the Yang–Mills Millennium problem</h3>
+
+<p>The official <a href="https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf">Jaffe–Witten problem statement</a> asks for a nontrivial quantum Yang–Mills theory on ℝ<sup>4</sup>, for every compact simple gauge group, with specified axiomatic properties and a positive mass gap. The gap means that the spectrum has no energies strictly between the vacuum and a positive threshold. Establishing existence and establishing this gap are distinct obligations.</p>
+
+<p>Consequently, an existence claim alone cannot be reported as completion of the full Millennium Prize problem. It also does not settle quantum gravity. Readers interested in the wider status questions can use Kingy’s <a href="https://kingy.ai/millennium-prize-problems-ai/">Millennium Prize reference</a>, while treating this new release according to its own evidence.</p>
+
+<p>The gap is easy to misunderstand because several ideas about mass appear in particle physics. Here the question concerns the energy spectrum of an interacting quantum theory. It is not interchangeable with a general claim that the Higgs mechanism has been explained, or that a new particle has been discovered.</p>
+
+<p>The <a href="https://www.nobelprize.org/prizes/physics/2004/summary/">2004 Nobel Prize in Physics</a> recognized David Gross, David Politzer and Frank Wilczek for asymptotic freedom in the strong interaction. The Nobel explanation of <a href="https://www.nobelprize.org/prizes/themes/forces/">fundamental forces</a> connects that short-distance weakening with the wider theory of strong interactions. Connecting control at short distances with a complete theory across scales is a profound mathematical challenge.</p>
+
+<p>The potential importance of a successful construction would include a firmer basis for later questions. Researchers could investigate properties of an explicitly controlled object rather than rely entirely on formal manipulations or approximations. That would create a clearer setting in which to ask what else follows, including questions that the existence proof itself does not answer.</p>
+
+<h2 id="formal-verification">What formal verification can establish</h2>
+
+<h3 id="proof-objects">An argument must become an exact object</h3>
+
+<p>A mathematical argument in prose leaves much to the reader. The author may omit routine steps, rely on familiar conventions or refer to a standard result without reconstructing its proof. Expert readers can often fill those gaps. They can also miss a hidden assumption or disagree about whether a step is justified.</p>
+
+<p>Lean works with formal statements and proof objects. Its documentation on <a href="https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/">propositions and proofs</a> explains the relationship between a proposition and an object that proves it. Tactics help construct the proof, while the logical system gives the finished object a precise meaning.</p>
+
+<p>This separation is especially valuable for AI output. A model can propose an elaborate chain of reasoning without being the final authority on whether the chain is valid. The candidate must survive checks outside the process that generated the persuasive explanation.</p>
+
+<p>It changes the failure mode. A fluent paragraph can conceal a jump that a reader initially accepts. A formal proof has to supply the missing construction or invoke an existing declaration. That requirement can make errors easier to expose and successful work easier to reuse.</p>
+
+<h3 id="statement-assumptions">The statement and its assumptions still need inspection</h3>
+
+<p>A checker establishes a proposition within a formal environment. Human work remains necessary to determine whether that proposition faithfully represents the intended scientific claim.</p>
+
+<p>For an illustrative example, an algorithm theorem might quantify over a restricted input class while a headline describes all inputs. A geometric theorem might concern Euclidean space while a summary silently extends it to arbitrary curved spaces. The formal proof could be correct and the summary still wrong.</p>
+
+<p>Lean’s <a href="https://lean-lang.org/doc/reference/latest/ValidatingProofs/">proof-validation documentation</a> describes tools for inspecting assumptions and replaying proofs. Such procedures matter because the final theorem depends on its environment: declarations, imported results, definitions and axioms. Checking a final line without understanding those dependencies would provide an incomplete account of verification.</p>
+
+<p>There is no need to treat every axiom as a suspicious shortcut. Standard foundations use explicit principles. Lean’s discussion of <a href="https://lean-lang.org/theorem_proving_in_lean4/Axioms-and-Computation/">axioms and computation</a> explains how additional principles affect logical and computational interpretation. The useful requirement is transparency about the assumptions actually used and whether they are appropriate to the claim.</p>
+
+<p>The repository’s <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/LocalSmoothing.json">local smoothing</a> and <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/SubexponentialSAT.json">SAT comparator configurations</a> identify separate challenge and solution modules. Lean’s validation documentation describes checking a supplied proof against its intended target. This also helps avoid a common reading mistake: a placeholder in a challenge template does not, by itself, demonstrate a missing proof in a separate solution. One must inspect the role of the file and run the relevant procedure.</p>
+
+<h3 id="understanding">Correctness, novelty and understanding are separate assessments</h3>
+
+<p>A proof can be valid while its conclusion was already known. It can be novel while its method is too opaque to adapt. It can establish a powerful abstract statement without producing an efficient implementation. Those possibilities show why scientific evaluation needs more than a single pass/fail label.</p>
+
+<p>For these claims, at least five assessments matter: whether the formal proposition follows; whether it matches the intended problem; whether the result and methods are new; whether researchers can explain and extend the ideas; and, for a theory about nature, how the construction relates to empirical evidence.</p>
+
+<p>Different specialists may contribute at each stage. A formal methods researcher might audit dependencies. A domain expert might identify a missing hypothesis in the translation. Another mathematician might replace a long argument with a clearer one. A physicist might identify which observable consequences remain to be calculated or tested.</p>
+
+<p>That division of labor explains why an AI-generated proof does not finish the scientific process. It can make a demanding new input available to that process. The amount of subsequent work is part of the result’s real cost and part of its eventual value.</p>
+
+<h2 id="academic-process">The disagreement over releasing AI research</h2>
+
+<h3 id="release-models">Three approaches to access and interpretation</h3>
+
+<p>OpenAI uses public release for mathematics, public release with a group led by Russell Impagliazzo, Ramamohan Paturi and Ryan Williams for computer science, and group-led delayed disclosure for physics. It describes voluntary, unpaid, independent participation, without nondisclosure agreements, and seeks no academic credit for model discoveries. Its <a href="https://openai.com/index/building-scientific-understanding-with-academic-communities/">announcement</a> separates recognition for human explanation from original discovery.</p>
+
+<p>The <a href="https://github.com/openai/math/blob/7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a/history.md">repository history</a> says the ETH group requested immediate public access to the materials. OpenAI’s <a href="https://openai.com/index/building-scientific-understanding-with-academic-communities/">announcement</a> also records its agreement to fund a conference on the result’s implications and the group’s invitation to an open examination of the claim. The conference remains a commitment: that announcement gives no date or venue.</p>
+
+<p>These choices affect who can contribute and when. An open package allows many groups to begin at once, but readers must organize the effort and navigate unfinished exposition. A selected group can concentrate expertise, while its early position can influence which explanations become the first authoritative accounts.</p>
+
+<p>Neither arrangement makes the social questions disappear. Credit may attach to finding a result, writing an understandable proof, identifying prior work, constructing a library or opening a new application. If AI changes the relative difficulty of those tasks, communities will need ways to recognize the contributions that remain essential.</p>
+
+<h3 id="agmai">An independent advisory group has argued against appointed stewards</h3>
+
+<p>The Advisory Group on Mathematics and Artificial Intelligence, or AGMAI, published an <a href="https://agmai.org/">October 25 statement</a> recommending that labs avoid designating mathematicians to steward AI releases. It recognizes the value of early expert attention but argues that the disadvantages outweigh it: unequal access, reduced community agency, opaque selection and the use of researchers’ reputations to lend authority to a company’s announcement.</p>
+
+<p>The timing is important. That statement predates the October 26 announcement; it should not be presented as a response to this specific release. The group also says its recommendations concern mathematics, so they cannot automatically be extended to every physics or computer science collaboration.</p>
+
+<p>The disagreement is substantive. A company might view a designated group as a way to get difficult material understood responsibly. Other researchers might view the same selection as giving a small network a head start on questions that belong to a wider discipline. Both concerns can exist even when every participant acts in good faith.</p>
+
+<p>AGMAI’s <a href="https://agmai.org/general-sep29/">September 29 recommendations</a> call for better citations and exposition, citable repositories outside company control, information about production methods, suitable formalization and support administered through independent nonprofit institutions. They also challenge the use of proprietary, inaccessible models for advanced mathematical research. This raises a broader issue than whether a released PDF can be downloaded: researchers need access to tools with which to pursue questions of their own.</p>
+
+<p>There is a difference between broad access to finished outputs and broad access to the ability to generate them. A university researcher may be able to inspect a company’s theorem while being unable to explore a neighboring conjecture with comparable resources. If the agenda is set mainly by the organizations that control the strongest systems, public availability at the end of the process may leave significant inequality at the beginning.</p>
+
+<h3 id="funding-understanding">Funding verification and explanation is part of the infrastructure</h3>
+
+<p>The <a href="https://www.simonsfoundation.org/news/simons-foundation-launches-15m-effort-to-help-mathematicians-navigate-ai-era/">Simons Foundation’s October 15 initiative</a> describes $15 million in combined funding and resources from the foundation, Anthropic and OpenAI. OpenAI identifies its own contribution as <a href="https://openai.com/index/building-scientific-understanding-with-academic-communities/">$5 million</a>. The foundation manages and awards the funding, including through an open call for proposals. Anthropic and OpenAI will also provide AI tools and computing resources to selected foundation-supported researchers. The combined total includes resources as well as funding.</p>
+
+<p>There is a practical reason to support the work after release. Reading a difficult argument, rebuilding a formal environment and producing a clear explanation all consume expert time. If output generation becomes cheaper while those tasks remain demanding, an underfunded review process could become the limiting resource.</p>
+
+<p>Independent administration also matters. Researchers must be able to conclude that a claim is narrower than advertised, that an argument needs repair or that an idea has already appeared elsewhere. Support for understanding is most useful when those conclusions can be reached and published without protecting a sponsor’s preferred story.</p>
+
+<h2 id="ai-changing">How AI is changing the work of science</h2>
+
+<h3 id="earlier-work">This development has a history</h3>
+
+<p>AI-assisted mathematical discovery predates this release. A <a href="https://www.nature.com/articles/s41586-021-04086-x">2021 Nature paper by Alex Davies and colleagues</a> described machine learning that identified patterns, attribution methods that helped interpret them, and mathematicians who developed conjectures and results. Its examples involved knots and representation theory.</p>
+
+<p>The useful comparison is the role assigned to the machine. A pattern-finding system can suggest that two quantities are related, leaving humans to discover the right statement and argument. A system producing a lengthy research manuscript enters a different part of the work. The human contribution may begin with deciding what the proposed statement really means and which ideas in the argument are worth extracting.</p>
+
+<p><a href="https://www.nature.com/articles/s41586-025-09833-y">AlphaProof’s published research</a> provides another reference point. It used reinforcement learning for formal proof search in Lean. At the 2024 International Mathematical Olympiad, AlphaProof solved three of five non-geometry problems; combined with AlphaGeometry 2, the system reached a silver-medal-equivalent score using multi-day computation. Experts manually formalized the competition problems. That setup differs from human contest constraints and from producing research on an open conjecture.</p>
+
+<p>Google DeepMind’s <a href="https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/">2025 AlphaEvolve announcement</a> describes language models proposing programs, automated evaluators testing them and an evolutionary process selecting candidates for further improvement. Those are the developer’s descriptions. They illustrate the value of combining proposal generation with a separate way to judge proposals; they do not establish how OpenAI’s undisclosed internal system works.</p>
+
+<p>Kingy covered OpenAI’s earlier mathematics release in <a href="https://kingy.ai/blog/openai-math-722-manuscripts-results-proofs-compute-costs/">our article about its October manuscript collection</a>. The current claims should be assessed on their own artifacts and scope. An average compute figure or success count from a broader program should not be silently assigned to an individual new result.</p>
+
+<h3 id="research-loop">The important change is where the research loop can be automated</h3>
+
+<p>A research project contains many loops. A scientist proposes an explanation, tests a consequence, notices a failure, changes the explanation and tries again. Some tests involve data. Others involve calculations, simulations, consistency checks or formal derivations.</p>
+
+<p>AI can become useful at different points in that loop. It might generate candidate lemmas, search for a counterexample, translate an idea into a formal statement, find a program that performs better on a specified task or suggest which experiment would distinguish two explanations.</p>
+
+<p>The quality of the feedback matters. A model that repeatedly receives a precise signal about failure can explore in a more disciplined way than a model judged only by whether its prose sounds convincing. Mathematics is a promising setting for this because formal systems can make some correctness requirements explicit.</p>
+
+<p>That observation does not imply that every scientific field offers the same feedback. An experiment may take months. A simulation may approximate the wrong physical regime. A dataset can contain selection effects. An objective can reward the wrong thing. The ability to search harder is useful only when the test is connected to the question researchers care about.</p>
+
+<p>The general lesson is to examine the entire research arrangement: the proposal process, the feedback, the assumptions and the final evaluation. Assigning all credit or all blame to the language model can obscure the structure that makes the work reliable or unreliable.</p>
+
+<h3 id="human-agenda">Choosing questions becomes more consequential</h3>
+
+<p>If producing candidate arguments becomes easier, the choice of what to investigate can become a larger part of the scarce intellectual work. A system might be capable of generating many results without knowing which result would clarify an important confusion, connect two fields or make a neglected problem tractable.</p>
+
+<p>A productive research agenda therefore needs more than a list of open problems. It needs judgment about significance, prerequisites, tractability and what a useful answer would look like. A theorem with a famous name may be an excellent target. A less famous lemma that lets many other projects proceed may be equally valuable.</p>
+
+<p>There is a risk that easily scored questions receive disproportionate attention. A problem that can be expressed in a formal benchmark is easier to evaluate than a vague but important scientific uncertainty. Research communities will need to preserve room for question formation, exploratory work and arguments about which goals deserve resources.</p>
+
+<p>This is one reason tool access matters. Researchers who can only read outputs have less freedom than researchers who can use the underlying system to pursue their own agenda. Wider participation would require attention to compute, software, training and the availability of suitable models, alongside open publication.</p>
+
+<h3 id="explanation-value">Explanation can become a major research product</h3>
+
+<p>Suppose an AI system produces a valid but sprawling proof. A human team might spend weeks identifying the few ideas that make the argument work. If that team develops a clear exposition, other researchers can use the result with less effort and adapt the method to neighboring questions.</p>
+
+<p>The example is hypothetical, but the economic logic is straightforward. A clear explanation can reduce the cost of every later use. Its value grows with the number of people and projects it helps. A scientific credit system that rewards only the earliest proof output could undervalue work that makes the proof usable.</p>
+
+<p>The same applies to formal libraries. A result that depends on a fragile private environment is harder to build on than one integrated into accessible, maintained infrastructure. Definitions need documentation. Dependencies need maintenance. Changes need version history. Those tasks determine whether an impressive artifact becomes part of a durable shared body of knowledge.</p>
+
+<p>There is also educational value in explanation. Students learn a field by seeing why certain definitions are chosen, why an apparently natural approach fails and how a successful method gets around an obstacle. A final theorem statement supplies only part of that understanding.</p>
+
+<h3 id="two-reproducibility-questions">A reproducible proof and a reproducible discovery answer different questions</h3>
+
+<p>There are two forms of reproducibility worth keeping separate. One concerns the finished artifact: can another researcher check this argument, obtain the stated conclusion and use the result? The other concerns the process: can someone repeat the experiment that generated the argument, under comparable conditions, and obtain a similar level of success?</p>
+
+<p>A publicly checkable proof can remain valuable even when its generating system is unavailable. Once an argument exists, its validity does not depend on reproducing the author’s experience of finding it. A reader can investigate the mathematical object directly. That is one reason formal artifacts could become durable scientific infrastructure even as particular models are replaced.</p>
+
+<p>Reproducing the generation process answers a different set of questions. It helps researchers assess whether a result was typical, unusually fortunate, dependent on extensive intervention or sensitive to the choice of target. Those questions matter when deciding how much confidence to place in a system on a new problem.</p>
+
+<p>Consider a hypothetical tool that produces one valid argument after many failed attempts. The valid argument may still be an important achievement. But the tool’s usefulness to another laboratory depends on the effort needed to locate that success, detect the failures and verify the outcome. Reporting the successful artifact alone cannot reveal that operational burden.</p>
+
+<p>A good account of AI science should therefore document both levels where possible. The artifact record should preserve the statement, proof, dependencies, versions and corrections. The process record should describe target selection, attempts, assistance, resources and evaluation. Researchers can then assess the mathematical result and the capability claim without making one stand in for the other.</p>
+
+<p>This distinction also gives universities a concrete basis for investment. A department might gain more from maintaining shared verification infrastructure than from trying to reproduce every expensive search. Another group might need direct access to capable systems because its central questions have not yet been explored. The appropriate choice depends on the research work being attempted.</p>
+
+<h3 id="capability-limits">These claims do not provide a general measure of autonomous science</h3>
+
+<p>A selected set of important outputs cannot tell us the success rate over all attempted problems, the distribution of failure modes or the amount of human intervention required. Those are empirical questions about the system and the process.</p>
+
+<p>Researchers would need to know how targets were chosen, how many attempts were made, what assistance was supplied, which outputs were rejected and how much computation each stage consumed. They would also need to distinguish generating a correct result from recognizing that it is correct.</p>
+
+<p>Novel scientific work creates a particularly difficult evaluation problem because the answer may be unknown in advance. Independent verification can be expensive, and significance can become clear only after later work. A benchmark score and a successful research project measure related but different things.</p>
+
+<p>The <a href="https://github.com/openai/math">repository describes an internal model</a>; it does not identify the research system with a named consumer product. It cannot establish that an ordinary ChatGPT session will reproduce these arguments. Product availability, reproducibility and research capability need separate evidence.</p>
+
+<p>The same restraint applies to broad forecasts. The release does not measure how many scientific jobs will disappear, how much research spending will fall or when a particular definition of AGI will be satisfied. It supplies specific claims to examine. Their importance is large enough without attaching unsupported predictions.</p>
+
+<h2 id="next-evidence">The evidence that should come next</h2>
+
+<p>The next useful developments will be concrete. Readers should watch for independent checking reports that identify exactly what was run, which versions were used and which statements were verified. A reproducible record is more informative than an unqualified assurance that experts have looked at the work.</p>
+
+<p>For the wave results, valuable follow-up would include explanations of the auxiliary construction, comparisons with earlier methods and a careful map of which consequences and endpoints are established. For the complexity result, it would include a reconciliation of manuscript bounds with formalized bounds, examination of controlled reductions and eventual implementation studies where practical claims are made.</p>
+
+<p>For the physics claims, public mathematical statements and artifacts would make a different level of scrutiny possible. Those materials should specify the theories constructed, the axiomatic properties established and the scope of any formalization. Existence and mass-gap questions should continue to be identified separately.</p>
+
+<p>Beyond each theorem, a useful record would document prior art, changes made during review and the contributions of the people who develop understanding from the initial output. It would also let researchers outside the first collaboration challenge the reasoning and pursue consequences.</p>
+

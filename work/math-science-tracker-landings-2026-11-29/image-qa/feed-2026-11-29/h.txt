@@ -1,0 +1,25 @@
+HTTP/2 200 
+date: Mon, 30 Nov 2026 01:22:26 GMT
+content-type: application/json; charset=UTF-8
+server: cloudflare
+vary: Accept-Encoding
+set-cookie: __cf_bm=2dvborQIbxUfwII7x0fDz2m2bDa1PJpa0.5HL2py3Hw-1796001745.8784757-1.0.1.1-X5mabumlauTysVvrpqK41bPamG7PwNaFOHkX7j8WI2IBelOmoeJlOUFzHYf2O8xWMDdBsJazs2c7CZ_ICVJ9R38znRTyrM453z0hOjmV1PEaceK8cJUHUH0CF6Cxx1RB; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=kingy.ai; Expires=Mon, 30 Nov 2026 01:52:26 GMT
+referrer-policy: strict-origin-when-cross-origin
+x-frame-options: SAMEORIGIN
+permissions-policy: camera=(), microphone=(), geolocation=()
+content-security-policy-report-only: default-src 'self' https:; script-src 'self' https: 'unsafe-inline'; style-src 'self' https: 'unsafe-inline'; img-src 'self' https: data:; font-src 'self' https: data:; connect-src 'self' https:; frame-src https:; object-src 'none'; base-uri 'self'; form-action 'self' https:; frame-ancestors 'self'
+strict-transport-security: max-age=31536000
+x-robots-tag: noindex
+x-content-type-options: nosniff
+access-control-expose-headers: X-WP-Total, X-WP-TotalPages, Link
+access-control-allow-headers: Authorization, X-WP-Nonce, Content-Disposition, Content-MD5, Content-Type
+x-wp-total: 2591
+x-wp-totalpages: 52
+allow: GET
+x-wpvibe-php-time-ms: 401
+cache-control: public, max-age=0, s-maxage=2592000
+link: <https://kingy.ai/wp-json/wp/v2/posts?per_page=50&orderby=date&order=desc&_fields=id%2Cdate%2Clink%2Ctype%2Cfeatured_media%2Ccontent&page=2>; rel="next"
+cf-cache-status: DYNAMIC
+cf-ray: a6260a7fbe512724-YVR
+alt-svc: h3=":443"; ma=86400
+
