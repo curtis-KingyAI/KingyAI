@@ -3,7 +3,7 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 function kingy_breakthrough_landing_ids() {
-	return array( 'math-local-smoothing-all-dimensions-openai-2026', 'cs-exponential-time-hypothesis-refutation-openai-2026', 'math-kakeya-three-dimensions-2025', 'math-cogentic-randomized-integer-factoring-2026', 'cs-strongly-polynomial-linear-programming-openai-2026', 'math-axiom-extended-riemann-hypothesis-totally-real-cm-2026' );
+	return array( 'math-local-smoothing-all-dimensions-openai-2026', 'cs-exponential-time-hypothesis-refutation-openai-2026', 'math-kakeya-three-dimensions-2025', 'math-cogentic-randomized-integer-factoring-2026', 'cs-strongly-polynomial-linear-programming-openai-2026', 'math-axiom-extended-riemann-hypothesis-totally-real-cm-2026', 'math-prime-gap-186-bound-2026' );
 }
 
 function kingy_breakthrough_landing( $record_id ) {
