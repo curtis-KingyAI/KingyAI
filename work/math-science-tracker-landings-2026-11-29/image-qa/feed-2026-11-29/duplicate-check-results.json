@@ -1,0 +1,86 @@
+{
+ "../cogentic-source-manuscript.png": {
+  "exact": 0,
+  "le6": 0,
+  "le12": 0,
+  "closest": [
+   {
+    "exact": false,
+    "d": 16,
+    "p": 22,
+    "url": "https://kingy.ai/wp-content/uploads/2026/11/polynomial-time-factoring-chart.png",
+    "role": "body"
+   },
+   {
+    "exact": false,
+    "d": 20,
+    "p": 28,
+    "url": "https://kingy.ai/wp-content/uploads/2026/11/dgx-spark-vs-rtx-spark-vs-mac-studio-chart.png",
+    "role": "body"
+   },
+   {
+    "exact": false,
+    "d": 31,
+    "p": 22,
+    "url": "https://kingy.ai/wp-content/uploads/2026/11/ai-agent-teams-recursive-self-improvement.jpg",
+    "role": "featured"
+   }
+  ]
+ },
+ "../lp-source-figure.png": {
+  "exact": 0,
+  "le6": 0,
+  "le12": 0,
+  "closest": [
+   {
+    "exact": false,
+    "d": 18,
+    "p": 24,
+    "url": "https://kingy.ai/wp-content/uploads/2026/11/spacex-elon-musk-stock-pledge-american-children-chart.png",
+    "role": "body"
+   },
+   {
+    "exact": false,
+    "d": 36,
+    "p": 20,
+    "url": "https://kingy.ai/wp-content/uploads/2026/11/qwen-self-rewriting-weights.jpg",
+    "role": "featured"
+   },
+   {
+    "exact": false,
+    "d": 20,
+    "p": 30,
+    "url": "https://kingy.ai/wp-content/uploads/2026/11/polynomial-time-factoring-chart.png",
+    "role": "body"
+   }
+  ]
+ },
+ "../erh-source-manuscript.png": {
+  "exact": 0,
+  "le6": 0,
+  "le12": 0,
+  "closest": [
+   {
+    "exact": false,
+    "d": 14,
+    "p": 24,
+    "url": "https://kingy.ai/wp-content/uploads/2026/11/dgx-spark-vs-rtx-spark-vs-mac-studio-chart.png",
+    "role": "body"
+   },
+   {
+    "exact": false,
+    "d": 20,
+    "p": 18,
+    "url": "https://kingy.ai/wp-content/uploads/2026/11/claude-refusals-ai-research-open-source.jpg",
+    "role": "featured"
+   },
+   {
+    "exact": false,
+    "d": 20,
+    "p": 18,
+    "url": "https://kingy.ai/wp-content/uploads/2026/11/gta-6-ai-driving-risk-chart.png",
+    "role": "body"
+   }
+  ]
+ }
+}

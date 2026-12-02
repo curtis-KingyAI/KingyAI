@@ -1,0 +1,53 @@
+{
+ "record_id": "math-cogentic-randomized-integer-factoring-2026",
+ "entry": {
+  "revision": 1,
+  "title": "Google's Cogentic factoring claims: what the two manuscripts say, and what they do not show about RSA",
+  "description": "Two AI-generated manuscripts from Google Research claim new proven bounds for factoring integers. What each claims, how it compares with known methods, and what remains unchecked.",
+  "reviewed_on": "",
+  "public_ready": false,
+  "image": {
+   "attachment_id": 0,
+   "url": "",
+   "alt": "Title and abstract excerpt from the Cogentic manuscript Unconditional Integer Factorization in Time L_N[1/3, O(1)].",
+   "credit": "Cogentic (Google Research), Unconditional Integer Factorization in Time L_N[1/3, O(1)], released November 25 2026, title and abstract (cropped). CC BY 4.0. The title states the source's provisional claim; independent correctness assessment remains pending.",
+   "credit_url": "https://raw.githubusercontent.com/google-research/google-research/3f540f420bfae7e6ce48365a68d0ae003feb2f87/cogentic_research_papers/integer_factorization/paper.pdf",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "source_sha256": "",
+   "caption": "Actual title and abstract of the provisional manuscript; the source title does not establish acceptance."
+  },
+  "review": {
+   "editorial_pass": false,
+   "image_pass": false,
+   "rendered_pass": false,
+   "content_sha256": "",
+   "receipt": ""
+  },
+  "sections": [
+   {
+    "heading": "Why factoring speed is measured on the L scale",
+    "html": "<p>Factoring means writing a whole number as a product of primes. RSA encryption relies on the difficulty of doing that for numbers hundreds of digits long. Researchers describe the speed of factoring methods with the notation L<sub>N</sub>[α, c] = exp(c (ln N)<sup>α</sup> (ln ln N)<sup>1−α</sup>). A smaller α means a fundamentally faster method; c is the constant in the exponent.</p><p>The fastest practical method, the general number field sieve, runs at about L<sub>N</sub>[1/3, 1.92]. That figure rests on unproven heuristics. Methods with fully proven running times have been much slower: the best proven randomized bounds sat at the L<sub>N</sub>[1/2] scale.</p>"
+   },
+   {
+    "heading": "The first manuscript: proven one-third-exponent factoring",
+    "html": "<p>Google Research released <a href=\"https://github.com/google-research/google-research/blob/3f540f420bfae7e6ce48365a68d0ae003feb2f87/cogentic_research_papers/integer_factorization/README.md\">Unconditional Integer Factorization in Time L<sub>N</sub>[1/3, O(1)]</a> on 25 November 2026. It claims a zero-error randomized algorithm that completely factors every integer N ≥ 2 in worst-case expected time L<sub>N</sub>[1/3, 105], using deterministic workspace L<sub>N</sub>[1/3, 40]. Each prime in the output is certified with the Agrawal–Kayal–Saxena primality test, and the proof assumes no unproven number-theory hypotheses.</p><p>The bound uses an asymptotic limsup convention. It describes growth as N becomes very large, not a guaranteed running time for any particular number.</p>"
+   },
+   {
+    "heading": "The second manuscript: deterministic factoring without randomness",
+    "html": "<p>A <a href=\"https://github.com/google-research/google-research/blob/3f540f420bfae7e6ce48365a68d0ae003feb2f87/cogentic_research_papers/deterministic_factoring_l34/README.md\">second manuscript released the same day</a> claims a deterministic algorithm that finds a nontrivial divisor of every composite N ≥ 4 in O(exp(3 (ln N)<sup>3/4</sup>)) bit operations, without randomness or the generalized Riemann hypothesis. Proven deterministic bounds have so far been fractional powers of N, around N<sup>1/5</sup>, so a correct result would be a large step.</p><p>Its scope is narrower than full factoring. The main theorem returns one divisor, and a faster separate splitting theorem needs a supplied multiple of p − 1 for every prime factor p. The paper also claims a deterministic method for finding quadratic nonresidues modulo odd primes. Kingy tracks it as a <a href=\"https://kingy.ai/mathematics-science-breakthrough-tracker/records/math-cogentic-deterministic-subexponential-factoring-2026/\">separate record</a>.</p>"
+   },
+   {
+    "heading": "Why this would matter, and why it is not an RSA break",
+    "html": "<p>If the first proof is correct, it would close a long-standing gap: the one-third exponent that practical factoring reaches heuristically would be reached with a full proof. That is a major theoretical claim.</p><p>It does not make RSA keys easier to break. The proven constant of 105 is far above the sieve's roughly 1.92, so the proven method would be vastly slower at real key sizes. Neither manuscript includes an implementation, a benchmark or a factored RSA challenge number. Both claim subexponential bounds, not polynomial-time factoring. For the separate rumor of a practical RSA-2048 break, see <a href=\"https://kingy.ai/blog/cryptography-incident-review-group/\">our review of the RSA-2048 claims</a>.</p>"
+   },
+   {
+    "heading": "What the AI did, according to Google",
+    "html": "<p>Both READMEs say the papers and their Lean 4 formalizations were \"entirely obtained by Cogentic\", an agentic framework for mathematical discovery <a href=\"https://arxiv.org/abs/2609.40324\">described on arXiv</a>, running on Gemini 4. Google says there was no human interaction beyond the initial prompt to produce a full proof and formalization. The harness was built by Yang Cai, Vineet Gupta, Yanchen Jiang, Christopher Liaw, Aranyak Mehta, Grigoris Velegkas and Di Wang of Google Research and Google DeepMind. The manuscripts carry no human author byline.</p><p>Google says complete Mathlib-only Lean formalizations exist and will be released in a companion submission. The public folders contain only each PDF and README, so the formal proofs cannot yet be inspected.</p>"
+   },
+   {
+    "heading": "Current status and what would change it",
+    "html": "<p>Both claims are provisional. The manuscripts are unrefereed, the Lean files are unreleased, and Kingy located no independent assessment of correctness. Kingy read the claims and disclosures; it did not audit the proofs or run any algorithm. Both records were added on 28 November 2026.</p><p>Each of these would add a different kind of evidence: release of the Lean files and an independent rebuild that checks the formal statements match the papers' theorems, a specialist report, a correction, or a journal decision. The same release also included a discrete-logarithm paper that Kingy has not assessed. See the <a href=\"https://kingy.ai/mathematics-science-breakthrough-tracker/#methodology\">tracker's evidence standards</a> for how each kind of evidence is weighed.</p>"
+   }
+  ]
+ }
+}

@@ -1,0 +1,309 @@
+{
+ "version": "2026-11-29.1-draft",
+ "records": {
+  "math-local-smoothing-all-dimensions-openai-2026": {
+   "revision": 1,
+   "title": "OpenAI's local-smoothing proof claim: scope, Lean evidence and independent checks",
+   "description": "What the all-dimensional Euclidean local-smoothing manuscript claims, what its public formalization covers, and why independent mathematical assessment still matters.",
+   "reviewed_on": "2026-10-26",
+   "public_ready": true,
+   "image": {
+    "attachment_id": 935526,
+    "url": "https://kingy.ai/wp-content/uploads/2026/10/local-smoothing-source-figure.png",
+    "alt": "OpenAI manuscript Figure 1 showing the fiber wall and recovery patch in modulus coordinates.",
+    "credit": "OpenAI, Local smoothing for the Euclidean wave equation, October 25 2026, Figure 1 (cropped). Apache License 2.0. Diagram from a provisional proof claim.",
+    "credit_url": "https://github.com/openai/math/blob/7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/paper.pdf",
+    "license_url": "https://github.com/openai/math/blob/7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a/LICENSE",
+    "source_sha256": "54dcbe0d0587e440e9f1bda2617d8d4d6bfe325ae65271f8a46c036f8ad787a3",
+    "caption": "Source illustration from the cited manuscript."
+   },
+   "review": {
+    "editorial_pass": true,
+    "image_pass": true,
+    "rendered_pass": true,
+    "content_sha256": "624775811caabe6a4d0d0bf774f2d5c8d3538f4d47fc91068c59189ccd239d07",
+    "receipt": "reviews/rendered-preview-qa.json; reviews/independent-fact-check.md; reviews/media-import-receipt.json"
+   },
+   "sections": [
+    {
+     "heading": "The problem: how much can time averaging smooth a wave?",
+     "html": "<p>A wave can concentrate strongly at one instant. Local smoothing asks how controlling it over a time interval changes the regularity needed in the initial data. This connects estimates for wave equations to harmonic analysis and geometric questions about thin tubes pointing in many directions.</p><p>Earlier work settled important cases. Guth, Hong Wang and Ruixiang Zhang's <a href=\"https://annals.math.princeton.edu/2020/192-2/p06\">published 2+1-dimensional result</a> concerns two spatial dimensions plus time. OpenAI's new claim concerns every Euclidean spatial dimension at least two. Those are different scopes.</p>"
+    },
+    {
+     "heading": "What the new manuscript actually claims",
+     "html": "<p>The <a href=\"https://github.com/openai/math/blob/7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/paper.pdf\">25 October manuscript</a> claims Sogge's local-smoothing conjecture for the Euclidean half-wave on R<sup>n</sup>, n ≥ 2. For Schwartz initial data, times [1,2] and 2 ≤ p &lt; ∞, its stated Sobolev order is max(0,(n−1)/2−n/p)+ε, with ε &gt; 0; p = 2 permits zero loss.</p><p>The paper also claims Kakeya and Nikodym maximal estimates, full Hausdorff dimension for Euclidean Kakeya sets, and multiplier and restriction consequences in specified ranges. These are claims in a single linked argument family. They are not separate independently confirmed discoveries.</p>"
+    },
+    {
+     "heading": "Why the result would matter",
+     "html": "<p>If correct and faithful to the intended analytic statements, the result would settle a central wave-concentration conjecture and several related problems in all dimensions. The manuscript's proposed mechanism uses an auxiliary partial differential equation and a conserved current.</p><p>The conclusion needs its qualifiers. The setting is Euclidean; epsilon losses and strict or interior exponent ranges remain in the stated consequences. The release does not justify saying that every endpoint, arbitrary manifold or variable-coefficient version has been solved.</p>"
+    },
+    {
+     "heading": "What AI contributed, according to OpenAI",
+     "html": "<p><a href=\"https://openai.com/index/building-scientific-understanding-with-academic-communities/\">OpenAI's announcement</a> attributes the natural-language proof to internal models, reporting output on 18 October and formalization on 19 October, before public release on 26 October. The displayed manuscript credit is OpenAI.</p><p>This is a substantive AI role reported by the institution. The release does not name a model version or allocate every formalization step between people and models. It would be misleading to fill in those details or describe Kingy as having tested the proof system.</p>"
+    },
+    {
+     "heading": "Public formalization and independent assessment are separate checks",
+     "html": "<p>The released <a href=\"https://github.com/openai/math/blob/7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a/lean/docs/079.md\">Lean scope 079</a> documents a half-wave theorem and associated geometric and analytic consequences. A <a href=\"https://github.com/openai/math/blob/7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a/lean/ComparatorChallenges/LocalSmoothing.lean\">Comparator theorem target</a> and its <a href=\"https://github.com/openai/math/blob/7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a/lean/ComparatorChallenges/LocalSmoothing.json\">configuration</a> make the intended formal target inspectable.</p><p>Public code is evidence that can be examined. It is not our successful rebuild receipt or a completed semantic audit. Kingy did not rebuild Lean or run Comparator. No completed independent specialist correctness verdict was located in the bounded source check on 26 October, so the tracker retains provisional status and does not equate evidence tier 1 with correctness certification.</p>"
+    },
+    {
+     "heading": "Revision history and what could change the status",
+     "html": "<p>The manuscript is dated 25 October 2026; the public announcement and this record's first source review are dated 26 October. This landing explanation adds context without rewriting those dates. Later independent examination, a reproducible formal check, a correction or a journal decision would be distinct updates requiring sources.</p><p>The historical <a href=\"https://kingy.ai/mathematics-science-breakthrough-tracker/records/math-kakeya-three-dimensions-2025/\">Wang–Zahl three-dimensional Kakeya theorem</a> has a different authorship, scope and evidence history. Its specialist support should not be transferred to this new all-dimensional claim. See the <a href=\"https://kingy.ai/mathematics-science-breakthrough-tracker/#methodology\">tracker methodology</a> for the distinction between a manuscript, formalization, independent check and peer review.</p>"
+    }
+   ]
+  },
+  "cs-exponential-time-hypothesis-refutation-openai-2026": {
+   "revision": 1,
+   "title": "OpenAI's ETH-refutation claim: SAT bounds, Lean scope and what remains unconfirmed",
+   "description": "A guide to the claimed subexponential exact-SAT algorithm, the difference between revised manuscript and Lean bounds, and the limits of the evidence.",
+   "reviewed_on": "2026-10-26",
+   "public_ready": true,
+   "image": {
+    "attachment_id": 935527,
+    "url": "https://kingy.ai/wp-content/uploads/2026/10/eth-source-manuscript.png",
+    "alt": "Title and abstract excerpt from OpenAI’s manuscript claiming that the Exponential Time Hypothesis is false.",
+    "credit": "OpenAI, The Exponential Time Hypothesis is False, revised October 25 2026, title and abstract (cropped). Apache License 2.0. The assertive title is the source’s provisional claim; independent correctness assessment remains pending.",
+    "credit_url": "https://github.com/openai/math/blob/7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf",
+    "license_url": "https://github.com/openai/math/blob/7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a/LICENSE",
+    "source_sha256": "1ec842c66143b957aa7da16ae50b720e1c3663ec7bbbef792562cffc7645d566",
+    "caption": "Actual title and abstract of the provisional manuscript; the source title does not establish acceptance."
+   },
+   "review": {
+    "editorial_pass": true,
+    "image_pass": true,
+    "rendered_pass": true,
+    "content_sha256": "a1d552949e79982775b920c42fa642881da994f6c3e4042d541cf5139de8422e",
+    "receipt": "reviews/rendered-preview-qa.json; reviews/independent-fact-check.md; reviews/media-import-receipt.json"
+   },
+   "sections": [
+    {
+     "heading": "What the Exponential Time Hypothesis says",
+     "html": "<p>For a 3-SAT formula, the question is whether there is an assignment of its variables that makes every clause true. The Exponential Time Hypothesis, or ETH, predicts exponential worst-case difficulty measured in the number of variables. Many conditional hardness results use that assumption to explain why particular fast algorithms may not exist.</p><p>Exact counting asks for the number of satisfying assignments. It also answers the decision problem: the formula is satisfiable precisely when that count is positive. A correct subexponential exact-counting algorithm for 3-SAT would therefore refute ETH.</p>"
+    },
+    {
+     "heading": "The exact claim and the three runtime statements",
+     "html": "<p>OpenAI's <a href=\"https://github.com/openai/math/blob/7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf\">manuscript dated 17 October and revised 25 October</a> claims a deterministic algorithm for exact counting on fixed-width k-CNF formulas, for each fixed k ≥ 2, using polynomial space. Its Theorem 1.1 states bounds for n ≥ 20.</p><ul><li><strong>Documented Lean scope:</strong> (L+1)<sup>O<sub>k</sub>(1)</sup> × 2<sup>O<sub>k</sub>(n(log log n)²/√log n)</sup>, where L is canonical input bit length.</li><li><strong>Revised manuscript, m clauses:</strong> (n+m)<sup>O<sub>k</sub>(1)</sup> × 2<sup>O<sub>k</sub>(n log log n/√log n)</sup>.</li><li><strong>Revised manuscript, fixed density m ≤ Dn:</strong> (n+m)<sup>O<sub>k,D</sub>(1)</sup> × 2<sup>O<sub>k,D</sub>(n/√log n)</sup>, for fixed D.</li></ul><p>These bounds are not interchangeable. The manuscript's sharper exponents must not be described as covered by the documented Lean theorem.</p>"
+    },
+    {
+     "heading": "What the formal artifacts establish about scope",
+     "html": "<p><a href=\"https://github.com/openai/math/blob/7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a/lean/docs/378.md\">Scope 378</a> explicitly separates the released formal bound from the revised paper. It documents polynomially many visited tape cells at every execution prefix; the challenge uses log(n+16) to handle small inputs.</p><p>The <a href=\"https://github.com/openai/math/blob/7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a/lean/ComparatorChallenges/SubexponentialSAT.lean\">SubexponentialSAT target</a> and <a href=\"https://github.com/openai/math/blob/7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a/lean/ComparatorChallenges/SubexponentialSAT.json\">configuration</a> expose statements and mappings for examination. Kingy did not rebuild them, run the algorithm, complete a semantic proof audit or independently reproduce a formal check.</p>"
+    },
+    {
+     "heading": "Significance without overstating the consequences",
+     "html": "<p>For fixed k, the stated exponential factors are subexponential in n. If the argument is correct, the k = 3 case would overturn ETH and require reassessing conclusions that depend on it. That would be a major theoretical change, even without a practical implementation.</p><p>The displayed bounds are superpolynomial upper bounds, not a proof that a polynomial algorithm is impossible. This does not settle P versus NP, benchmark a practical speedup or demonstrate that deployed cryptography is broken. The paper also warns that arbitrary polynomial-size reductions need not preserve the parameters required to transfer a subexponential runtime.</p>"
+    },
+    {
+     "heading": "AI attribution and the outside examination",
+     "html": "<p><a href=\"https://openai.com/index/building-scientific-understanding-with-academic-communities/\">OpenAI reports</a> natural-language model output on 16 October and formalization on 17 October, followed by public release on 26 October. It gives no model version or full allocation of human and AI formalization work. The manuscript's displayed credit is OpenAI.</p><p>The announced external group is led by Russell Impagliazzo and Ramamohan Paturi at UC San Diego and Ryan Williams at MIT. Their examination role does not make them manuscript authors or establish their endorsement. No completed independent correctness verdict was located in the bounded 26 October check. The record remains provisional and unrefereed.</p>"
+    },
+    {
+     "heading": "Revision history and the next evidence to look for",
+     "html": "<p>The paper's original date is 17 October; its revised version is dated 25 October. The record was added on 26 October with the manuscript/formal-scope distinction already explicit. This explanation preserves that scientific history and does not silently promote the claim.</p><p>A completed specialist report, correction, independently reproduced formal target or journal decision would each add a different kind of evidence. Compare the separate <a href=\"https://kingy.ai/mathematics-science-breakthrough-tracker/records/math-local-smoothing-all-dimensions-openai-2026/\">local-smoothing claim</a> and the <a href=\"https://kingy.ai/mathematics-science-breakthrough-tracker/#methodology\">tracker's evidence standards</a>. Similar release dates and public Lean materials do not give the two results a shared correctness verdict.</p>"
+    }
+   ]
+  },
+  "math-kakeya-three-dimensions-2025": {
+   "revision": 1,
+   "title": "Wang–Zahl's 3D Kakeya theorem: original proof, specialist support and Lean formalization",
+   "description": "What the three-dimensional Kakeya theorem proves, how later papers and formalization strengthen its evidence, and why its original discovery is distinct from AI autoformalization.",
+   "reviewed_on": "2026-10-26",
+   "public_ready": true,
+   "image": {
+    "attachment_id": 935528,
+    "url": "https://kingy.ai/wp-content/uploads/2026/10/kakeya-source-figure.png",
+    "alt": "Wang–Zahl Figure 1 contrasting sticky and nonsticky configurations of blue and black tubes.",
+    "credit": "Hong Wang and Joshua Zahl, Volume estimates for unions of convex sets, and the Kakeya set conjecture in three dimensions, Figure 1 (cropped). CC BY 4.0.",
+    "credit_url": "https://arxiv.org/abs/2502.17655v1",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_sha256": "d4e68695564e6eb99a6e0501c86acee3eb56fb0de21b6958003b57b890dcb928",
+    "caption": "Source illustration from the cited manuscript."
+   },
+   "review": {
+    "editorial_pass": true,
+    "image_pass": true,
+    "rendered_pass": true,
+    "content_sha256": "75276fc969ea5ec107a51ca9fe3aaf621d8f95814539fa89492e3fbc2fa86ea2",
+    "receipt": "reviews/rendered-preview-qa.json; reviews/independent-fact-check.md; reviews/media-import-receipt.json"
+   },
+   "sections": [
+    {
+     "heading": "The problem: a line segment in every direction",
+     "html": "<p>A Kakeya set contains a unit line segment pointing in every direction. Such sets can be surprisingly small in volume. The dimension conjecture asks whether they must nevertheless have the full dimension of their ambient space.</p><p>Hong Wang and Joshua Zahl's <a href=\"https://arxiv.org/abs/2502.17655v1\">24 February 2025 preprint</a> establishes that every Kakeya set in R³ has both Hausdorff and Minkowski dimension three. The original discovery belongs to Wang and Zahl. Its three-dimensional scope matters when comparing it with later all-dimensional claims.</p>"
+    },
+    {
+     "heading": "What the theorem proves and why it matters",
+     "html": "<p>The proof controls the volume of unions of thin tubes under a convex-set anti-clustering condition. That estimate supplies the geometric result about full dimension. It is a major advance in geometric measure theory with close connections to harmonic analysis and wave concentration.</p><p>Full dimension does not mean positive volume. It also does not itself prove the stronger Kakeya maximal-function conjecture or settle every related restriction and multiplier question. These analytic problems are connected to the geometry, but their exact implications need to be kept separate.</p>"
+    },
+    {
+     "heading": "What independent specialists have examined",
+     "html": "<p>Larry Guth's <a href=\"https://arxiv.org/abs/2604.03416\">April 2026 Bourbaki survey</a> explains the proof to specialists. It is substantial mathematical engagement; Guth is also a coauthor of the later streamlined proof, so it should not be presented as independent of that later collaboration.</p><p>Terence Tao's <a href=\"https://arxiv.org/html/2608.22209v1\">August exposition</a> treats the three-dimensional result as solved and explains its relationship to harder analytic questions. The record therefore retains strongly expert-supported status. Specialist engagement is stronger evidence than an institutional announcement alone, while remaining distinct from a journal publication record or Kingy's own proof reproduction.</p>"
+    },
+    {
+     "heading": "The 2026 streamlined proof and reported formalization",
+     "html": "<p>Guth, Wang and Zahl posted a <a href=\"https://arxiv.org/abs/2601.14411v2\">streamlined proof</a> on 20 January 2026. Version 2, dated 11 October, is described by its arXiv comments as the final version forthcoming in <em>Mathematika</em>. This is author-reported forthcoming status; it does not establish that the original 2025 paper has a verified published journal version.</p><p>In <a href=\"https://arxiv.org/html/2601.14411v2\">§1.1 of the revised paper</a>, the authors report that two groups' Lean work has been combined into a complete formalization and supplied comments and corrections to the manuscript. That report is meaningful evidence, but Kingy did not build the combined project.</p>"
+    },
+    {
+     "heading": "AI's later role differs from the original discovery",
+     "html": "<p>No generative-AI role was disclosed for Wang and Zahl's original 2025 discovery. The streamlined paper says the formalization groups extensively used AI for autoformalization. Its separate AI-usage disclosure says the authors proved and wrote the paper, using OpenAI Astra for proofreading.</p><p>These are three different activities: discovering and writing the mathematics, translating an argument into formal code, and proofreading a manuscript. Later AI-assisted formalization does not retroactively make the original theorem an AI-generated discovery.</p>"
+    },
+    {
+     "heading": "How to interpret the public Lean repositories",
+     "html": "<p>The <a href=\"https://github.com/project-numina/kakeya-3d\">Numina repository</a> explains that its core library assumes a sticky-Kakeya input. A separate <code>Unconditional</code> bridge connects the <a href=\"https://github.com/M32026/3d-sticky-kakeya\">Nankai/ByteDance sticky development</a> to remove that hypothesis. Building the conditional core alone should not be described as checking the complete unconditional theorem.</p><p>Public code and a reported build procedure make reproduction possible to attempt. They do not document a successful independent Kingy build, and checking formal derivability is separate from reviewing whether the formal definitions express the intended geometric theorem.</p>"
+    },
+    {
+     "heading": "Revision history and the all-dimensional comparison",
+     "html": "<p>The record preserves its original July 2026 source-review history. On 26 October it adds the streamlined proof, author-reported forthcoming venue, specialist expositions and formalization context as a new scientific revision. Original discovery credit remains with Wang and Zahl.</p><p>This theorem is three-dimensional. OpenAI released a separate <a href=\"https://kingy.ai/mathematics-science-breakthrough-tracker/records/math-local-smoothing-all-dimensions-openai-2026/\">all-dimensional local-smoothing and Kakeya-related claim</a> on 26 October; that new claim remains provisional in this tracker. Its existence makes an unqualified current statement that all higher-dimensional cases remain open misleading, but it does not transfer Wang–Zahl's evidence status to OpenAI's argument.</p>"
+    }
+   ]
+  },
+  "math-cogentic-randomized-integer-factoring-2026": {
+   "revision": 1,
+   "title": "Google's Cogentic factoring claims: what the two manuscripts say, and what they do not show about RSA",
+   "description": "Two AI-generated manuscripts from Google Research claim new proven bounds for factoring integers. What each claims, how it compares with known methods, and what remains unchecked.",
+   "reviewed_on": "",
+   "public_ready": false,
+   "image": {
+    "attachment_id": 0,
+    "url": "",
+    "alt": "Title and abstract excerpt from the Cogentic manuscript Unconditional Integer Factorization in Time L_N[1/3, O(1)].",
+    "credit": "Cogentic (Google Research), Unconditional Integer Factorization in Time L_N[1/3, O(1)], released November 25 2026, title and abstract (cropped). CC BY 4.0. The title states the source's provisional claim; independent correctness assessment remains pending.",
+    "credit_url": "https://raw.githubusercontent.com/google-research/google-research/3f540f420bfae7e6ce48365a68d0ae003feb2f87/cogentic_research_papers/integer_factorization/paper.pdf",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+    "source_sha256": "",
+    "caption": "Actual title and abstract of the provisional manuscript; the source title does not establish acceptance."
+   },
+   "review": {
+    "editorial_pass": false,
+    "image_pass": false,
+    "rendered_pass": false,
+    "content_sha256": "",
+    "receipt": ""
+   },
+   "sections": [
+    {
+     "heading": "Why factoring speed is measured on the L scale",
+     "html": "<p>Factoring means writing a whole number as a product of primes. RSA encryption relies on the difficulty of doing that for numbers hundreds of digits long. Researchers describe the speed of factoring methods with the notation L<sub>N</sub>[α, c] = exp(c (ln N)<sup>α</sup> (ln ln N)<sup>1−α</sup>). A smaller α means a fundamentally faster method; c is the constant in the exponent.</p><p>The fastest practical method, the general number field sieve, runs at about L<sub>N</sub>[1/3, 1.92]. That figure rests on unproven heuristics. Methods with fully proven running times have been much slower: the best proven randomized bounds sat at the L<sub>N</sub>[1/2] scale.</p>"
+    },
+    {
+     "heading": "The first manuscript: proven one-third-exponent factoring",
+     "html": "<p>Google Research released <a href=\"https://github.com/google-research/google-research/blob/3f540f420bfae7e6ce48365a68d0ae003feb2f87/cogentic_research_papers/integer_factorization/README.md\">Unconditional Integer Factorization in Time L<sub>N</sub>[1/3, O(1)]</a> on 25 November 2026. It claims a zero-error randomized algorithm that completely factors every integer N ≥ 2 in worst-case expected time L<sub>N</sub>[1/3, 105], using deterministic workspace L<sub>N</sub>[1/3, 40]. Each prime in the output is certified with the Agrawal–Kayal–Saxena primality test, and the proof assumes no unproven number-theory hypotheses.</p><p>The bound uses an asymptotic limsup convention. It describes growth as N becomes very large, not a guaranteed running time for any particular number.</p>"
+    },
+    {
+     "heading": "The second manuscript: deterministic factoring without randomness",
+     "html": "<p>A <a href=\"https://github.com/google-research/google-research/blob/3f540f420bfae7e6ce48365a68d0ae003feb2f87/cogentic_research_papers/deterministic_factoring_l34/README.md\">second manuscript released the same day</a> claims a deterministic algorithm that finds a nontrivial divisor of every composite N ≥ 4 in O(exp(3 (ln N)<sup>3/4</sup>)) bit operations, without randomness or the generalized Riemann hypothesis. Proven deterministic bounds have so far been fractional powers of N, around N<sup>1/5</sup>, so a correct result would be a large step.</p><p>Its scope is narrower than full factoring. The main theorem returns one divisor, and a faster separate splitting theorem needs a supplied multiple of p − 1 for every prime factor p. The paper also claims a deterministic method for finding quadratic nonresidues modulo odd primes. Kingy tracks it as a <a href=\"https://kingy.ai/mathematics-science-breakthrough-tracker/records/math-cogentic-deterministic-subexponential-factoring-2026/\">separate record</a>.</p>"
+    },
+    {
+     "heading": "Why this would matter, and why it is not an RSA break",
+     "html": "<p>If the first proof is correct, it would close a long-standing gap: the one-third exponent that practical factoring reaches heuristically would be reached with a full proof. That is a major theoretical claim.</p><p>It does not make RSA keys easier to break. The proven constant of 105 is far above the sieve's roughly 1.92, so the proven method would be vastly slower at real key sizes. Neither manuscript includes an implementation, a benchmark or a factored RSA challenge number. Both claim subexponential bounds, not polynomial-time factoring. For the separate rumor of a practical RSA-2048 break, see <a href=\"https://kingy.ai/blog/cryptography-incident-review-group/\">our review of the RSA-2048 claims</a>.</p>"
+    },
+    {
+     "heading": "What the AI did, according to Google",
+     "html": "<p>Both READMEs say the papers and their Lean 4 formalizations were \"entirely obtained by Cogentic\", an agentic framework for mathematical discovery <a href=\"https://arxiv.org/abs/2609.40324\">described on arXiv</a>, running on Gemini 4. Google says there was no human interaction beyond the initial prompt to produce a full proof and formalization. The harness was built by Yang Cai, Vineet Gupta, Yanchen Jiang, Christopher Liaw, Aranyak Mehta, Grigoris Velegkas and Di Wang of Google Research and Google DeepMind. The manuscripts carry no human author byline.</p><p>Google says complete Mathlib-only Lean formalizations exist and will be released in a companion submission. The public folders contain only each PDF and README, so the formal proofs cannot yet be inspected.</p>"
+    },
+    {
+     "heading": "Current status and what would change it",
+     "html": "<p>Both claims are provisional. The manuscripts are unrefereed, the Lean files are unreleased, and Kingy located no independent assessment of correctness. Kingy read the claims and disclosures; it did not audit the proofs or run any algorithm. Both records were added on 28 November 2026.</p><p>Each of these would add a different kind of evidence: release of the Lean files and an independent rebuild that checks the formal statements match the papers' theorems, a specialist report, a correction, or a journal decision. The same release also included a discrete-logarithm paper that Kingy has not assessed. See the <a href=\"https://kingy.ai/mathematics-science-breakthrough-tracker/#methodology\">tracker's evidence standards</a> for how each kind of evidence is weighed.</p>"
+    }
+   ]
+  },
+  "cs-strongly-polynomial-linear-programming-openai-2026": {
+   "revision": 1,
+   "title": "OpenAI's linear programming claims: Smale's ninth problem, the Hirsch conjecture and what Lean covers",
+   "description": "OpenAI claims a strongly polynomial algorithm for linear programming and a disproof of the polynomial Hirsch conjecture. What each claim means and what remains unchecked.",
+   "reviewed_on": "",
+   "public_ready": false,
+   "image": {
+    "attachment_id": 0,
+    "url": "",
+    "alt": "Figure 2 from OpenAI's Strongly polynomial linear programming manuscript: a flow diagram linking price search, calibration, compression of minor magnitudes and label tests.",
+    "credit": "OpenAI, Strongly polynomial linear programming, released November 24 2026, Figure 2 (cropped). Apache License 2.0. Diagram from a provisional proof claim; independent correctness assessment remains pending.",
+    "credit_url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Strongly-polynomial-linear-programming-November-24-2026/paper.pdf",
+    "license_url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/LICENSE",
+    "source_sha256": "",
+    "caption": "How the manuscript says its algorithm answers each price query. Source diagram from a provisional, unrefereed claim."
+   },
+   "review": {
+    "editorial_pass": false,
+    "image_pass": false,
+    "rendered_pass": false,
+    "content_sha256": "",
+    "receipt": ""
+   },
+   "sections": [
+    {
+     "heading": "The problem: solving linear programs without depending on digit length",
+     "html": "<p>A linear program asks for the best value of a linear objective subject to linear inequalities, Ax ≤ b. It is the workhorse of scheduling, logistics and optimization. Since the ellipsoid method of 1979 and interior-point methods of the 1980s, linear programs have been solvable in polynomial time. But those running times grow with the number of digits in the input coefficients, not only with the number of constraints and variables.</p><p>A strongly polynomial algorithm would use a number of arithmetic operations that depends only on the number of constraints and variables. Whether one exists is the ninth problem on Steve Smale's 1998 list of open problems for the century. Strongly polynomial algorithms were known for special cases, such as Tardos's 1986 method for matrices with small entries, but not for linear programming in general.</p>"
+    },
+    {
+     "heading": "What the first manuscript claims",
+     "html": "<p>OpenAI released <a href=\"https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Strongly-polynomial-linear-programming-November-24-2026/paper.pdf\">Strongly polynomial linear programming</a> on 24 November 2026. Its <a href=\"https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/history.md\">release notes</a> say it gives a deterministic strongly polynomial algorithm, \"answering Smale's ninth problem\".</p><p>According to <a href=\"https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/380.md\">OpenAI's scope document</a>, fixed programs on a rational-arithmetic machine solve both feasibility and optimization for m constraints and d variables. The instruction count is polynomial in m + d, and every stored number has a bit length polynomial in the input size. The algorithm returns a solution or a certificate: a Farkas certificate of infeasibility, matching primal and dual optima, or a ray along which the objective improves without limit.</p>"
+    },
+    {
+     "heading": "The companion manuscript: the polynomial Hirsch conjecture",
+     "html": "<p>A <a href=\"https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Superpolynomial-graph-diameter-of-simple-polytopes-November-24-2026/paper.pdf\">second manuscript</a> claims a family of simple rational polytopes whose edge diameter eventually exceeds every fixed polynomial in their number of facets. That would disprove the polynomial Hirsch conjecture, which predicted that any two vertices of a polytope can be joined by a polynomially short path along its edges. The original, stronger Hirsch conjecture was disproved by Francisco Santos in 2010; the best proven upper bounds on diameter have been quasi-polynomial.</p><p>The scope document adds that the minimizing and maximizing vertices of a chosen objective are themselves superpolynomially far apart. If correct, no edge-following method, such as the simplex method, could be guaranteed to solve these instances in polynomially many steps from every starting vertex.</p>"
+    },
+    {
+     "heading": "Why the pair matters, and what it does not mean",
+     "html": "<p>Together the two papers tell a consistent story. Linear programming would be strongly polynomial, but not by walking along edges, because some polytopes are too wide for that. If both hold, they settle two central questions in optimization theory in one release.</p><p>The claims are theoretical. The papers do not report an implementation, a benchmark or faster solving of real problems; practical solvers already handle very large programs well. The arithmetic count is strongly polynomial, but the numbers being stored still grow with the input's bit length, within the stated polynomial bound.</p>"
+    },
+    {
+     "heading": "Lean scope and AI attribution",
+     "html": "<p>OpenAI released Lean statements for both claims. The scope document maps the instruction-count bounds and the feasibility and optimization results to <a href=\"https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LinearProgramming.lean\">LinearProgramming.lean</a>, and the Hirsch results to <a href=\"https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean\">Hirsch.lean</a>. A formal statement still has to be checked against the intended theorem. Kingy reviewed the documented scope; it did not rebuild the formal proofs, run the algorithm or audit the papers.</p><p>OpenAI presents the manuscripts as output of its internal mathematics research model and credits them to OpenAI. The release notes name no model version and no external reviewers for these papers.</p>"
+    },
+    {
+     "heading": "Current status and what would change it",
+     "html": "<p>Both claims are provisional and unrefereed. Kingy located no independent assessment of either. The record was added on 24 November 2026, the day of release. The same release included the claim that the <a href=\"https://kingy.ai/blog/openai-matrix-multiplication-exponent-nine-fourths/\">matrix multiplication exponent is nine fourths</a>; a shared release date does not give the results a shared verdict.</p><p>Each of these would add a different kind of evidence: an independent rebuild of the Lean files that checks the formal statements match the papers, a specialist report from optimization or polyhedral-combinatorics researchers, a correction, or a journal decision. See the <a href=\"https://kingy.ai/mathematics-science-breakthrough-tracker/#methodology\">tracker's evidence standards</a> for how each is weighed.</p>"
+    }
+   ]
+  },
+  "math-axiom-extended-riemann-hypothesis-totally-real-cm-2026": {
+   "revision": 1,
+   "title": "Axiom's Extended Riemann Hypothesis claim: what the Lean proof covers, and the three results it assumes",
+   "description": "Axiom claims the Extended Riemann Hypothesis for totally real and CM number fields, checked in Lean from three cited theorems. What it covers and what remains unchecked.",
+   "reviewed_on": "",
+   "public_ready": false,
+   "image": {
+    "attachment_id": 0,
+    "url": "",
+    "alt": "Title and abstract excerpt from Axiom Math's preprint The Extended Riemann Hypothesis for Dedekind zeta functions of totally real fields.",
+    "credit": "Axiom Math, The Extended Riemann Hypothesis for Dedekind zeta functions of totally real fields, Hexagon 2611.01389v1, released November 29 2026, title and abstract (cropped). CC BY 4.0. The title states the source's provisional claim; independent correctness assessment remains pending.",
+    "credit_url": "https://hexagonmath.org/pdf/2611.01389v1",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+    "source_sha256": "",
+    "caption": "Actual title and abstract of the provisional preprint; the source title does not establish acceptance."
+   },
+   "review": {
+    "editorial_pass": false,
+    "image_pass": false,
+    "rendered_pass": false,
+    "content_sha256": "",
+    "receipt": ""
+   },
+   "sections": [
+    {
+     "heading": "What the Extended Riemann Hypothesis asks",
+     "html": "<p>The Riemann hypothesis says that the nontrivial zeros of the Riemann zeta function all have real part ½. Every number field, a finite extension of the rational numbers, has its own zeta function, the Dedekind zeta function. The Extended Riemann Hypothesis asks the same question of all of them: after the pole at 1 is removed, no zeros should lie to the right of the line where the real part is ½.</p><p>Axiom's claim covers two large families. A totally real field is one whose embeddings into the complex numbers all land in the real numbers. A CM field is a totally imaginary quadratic extension of a totally real field. The rational numbers are totally real, so the claim contains the classical case, which <a href=\"https://kingy.ai/blog/levent-alpoge-claude-riemann-hypothesis-proof/\">Lean and Mathlib certified for Levent Alpöge's Claude-assisted proof</a> in November.</p>"
+    },
+    {
+     "heading": "What Axiom claims",
+     "html": "<p>Axiom Math released a <a href=\"https://hexagonmath.org/2611.01389v1\">73-page preprint on Hexagon</a> and a <a href=\"https://github.com/AxiomMath/erh-totally-real/tree/c578e9b1b80b7d649bde82eb8f0ff02d176ae301\">public Lean 4 repository</a> on 29 November 2026. The <a href=\"https://github.com/AxiomMath/erh-totally-real/blob/c578e9b1b80b7d649bde82eb8f0ff02d176ae301/main.lean\">main Lean file</a> states seven theorems, each for points with real part greater than ½. For every totally real field, the pole-removed Dedekind zeta function has no zeros there, and neither do the L-functions of Dirichlet characters composed with the field norm. The same holds for finite-order characters with the same sign at every real place.</p><p>Three further theorems extend the zeta and norm-twist results to CM fields and to fields with an automorphism that acts as complex conjugation under every embedding. The functions are the entire L-functions with the pole removed, not the gamma-completed versions.</p>"
+    },
+    {
+     "heading": "The three results it assumes",
+     "html": "<p>The proof is conditional. The file <a href=\"https://github.com/AxiomMath/erh-totally-real/blob/c578e9b1b80b7d649bde82eb8f0ff02d176ae301/external.lean\">external.lean</a> declares three published theorems as Lean axioms, statements Lean accepts without proof: the averaged Colmez formula of Xinyi Yuan and Shou-Wu Zhang (Annals of Mathematics, 2018, with a 2023 erratum the file says it consulted); the strong Brumer–Stark theorem of Samit Dasgupta and Mahesh Kakde (Annals, 2023); and the Brumer–Stark theorem over the integers of Dasgupta, Kakde, Jesse Silliman and Jiuya Wang, cited as an arXiv preprint. Each axiom is specialized to the fields the proof uses.</p><p>Lean can check that the seven theorems follow from these inputs. It cannot check that each axiom says exactly what the printed theorem says. That comparison is a job for specialists. An <a href=\"https://github.com/AxiomMath/erh-totally-real/issues/1\">open repository issue</a> reports that one documentation file still says the Colmez input is not a global axiom, contradicting external.lean and the README. The issue's author found the cited theorem numbers accurate. A <a href=\"https://github.com/AxiomMath/erh-totally-real/pull/3\">proposed fix</a> to that documentation was open but unmerged on 1 December.</p>"
+    },
+    {
+     "heading": "How the argument works, and why it stops there",
+     "html": "<p>According to the abstract, the proof extends Alpöge and Claude's method for Dirichlet L-functions. A determinant built from theta lifts is bounded from above and below; the main terms agree, leaving a one-sided estimate for a sum over primes, to which a theorem of Landau applies. Over a totally real field the comparison runs on abelian varieties with complex multiplication. A zero-free half-plane, real part above 31/32, due to Dean Cureton and Jesse Thorner, replaces the classical zero-free region.</p><p>The preprint explains why the method does not reach every number field. Its authors write that it needs main terms to match exactly, and that fields with a complex embedding which are not CM lack the family of special values that supplies the needed integers. They say this does not rule out another approach.</p>"
+    },
+    {
+     "heading": "What the AI did, according to Axiom",
+     "html": "<p>The preprint's provenance statement says the proofs and Lean formalization were generated by a swarm of agents at Axiom and partially reviewed by its in-house mathematicians. Hexagon labels the text a mix of human-written and AI-generated material, with human understanding of some parts. The release credits the Alpöge–Claude proof for the underlying framework.</p><p><a href=\"https://hexagonmath.org/pdf/2611.01389v1#page=69\">Appendix A</a> reports a self-contained project of 2,613 Lean files and about 1.33 million lines. Axiom reports that the seven theorems compile with no unfinished proofs, each depending only on the three literature axioms and Lean's three standard axioms.</p>"
+    },
+    {
+     "heading": "Current status and what would change it",
+     "html": "<p>The claim is provisional. The preprint is unrefereed. On 30 November, a GitHub user unaffiliated with Axiom <a href=\"https://github.com/AxiomMath/erh-totally-real/issues/2\">reported rebuilding the project</a> at the same commit and confirming that all seven theorems depend only on the three literature axioms and Lean's standard axioms, with <a href=\"https://github.com/MJIFmc/erh-totally-real-verification\">public logs</a>. That supports the reported build and axiom count. It does not check the three cited theorems or whether the axioms state them faithfully, and it is not a peer review. Kingy read the logs and inspected the stated theorems and assumptions; it did not rebuild the project, replay the proof or audit the preprint. The record was added on 29 November 2026, the day of release. Our <a href=\"https://kingy.ai/blog/levent-alpoge-claude-riemann-hypothesis-proof/#axiom-extended-riemann-hypothesis\">Riemann hypothesis article</a> covers how the release relates to Alpöge's proof.</p><p>Each of these would add a different kind of evidence: a specialist check that the three axioms match the printed theorems, a further independent build, a merged fix to the documentation discrepancy, a referee report or a correction. See the <a href=\"https://kingy.ai/mathematics-science-breakthrough-tracker/#methodology\">tracker's evidence standards</a> for how each is weighed.</p>"
+    }
+   ]
+  }
+ }
+}

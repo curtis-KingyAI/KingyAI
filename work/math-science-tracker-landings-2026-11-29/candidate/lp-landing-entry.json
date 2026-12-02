@@ -1,0 +1,53 @@
+{
+ "record_id": "cs-strongly-polynomial-linear-programming-openai-2026",
+ "entry": {
+  "revision": 1,
+  "title": "OpenAI's linear programming claims: Smale's ninth problem, the Hirsch conjecture and what Lean covers",
+  "description": "OpenAI claims a strongly polynomial algorithm for linear programming and a disproof of the polynomial Hirsch conjecture. What each claim means and what remains unchecked.",
+  "reviewed_on": "",
+  "public_ready": false,
+  "image": {
+   "attachment_id": 0,
+   "url": "",
+   "alt": "Figure 2 from OpenAI's Strongly polynomial linear programming manuscript: a flow diagram linking price search, calibration, compression of minor magnitudes and label tests.",
+   "credit": "OpenAI, Strongly polynomial linear programming, released November 24 2026, Figure 2 (cropped). Apache License 2.0. Diagram from a provisional proof claim; independent correctness assessment remains pending.",
+   "credit_url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Strongly-polynomial-linear-programming-November-24-2026/paper.pdf",
+   "license_url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/LICENSE",
+   "source_sha256": "",
+   "caption": "How the manuscript says its algorithm answers each price query. Source diagram from a provisional, unrefereed claim."
+  },
+  "review": {
+   "editorial_pass": false,
+   "image_pass": false,
+   "rendered_pass": false,
+   "content_sha256": "",
+   "receipt": ""
+  },
+  "sections": [
+   {
+    "heading": "The problem: solving linear programs without depending on digit length",
+    "html": "<p>A linear program asks for the best value of a linear objective subject to linear inequalities, Ax ≤ b. It is the workhorse of scheduling, logistics and optimization. Since the ellipsoid method of 1979 and interior-point methods of the 1980s, linear programs have been solvable in polynomial time. But those running times grow with the number of digits in the input coefficients, not only with the number of constraints and variables.</p><p>A strongly polynomial algorithm would use a number of arithmetic operations that depends only on the number of constraints and variables. Whether one exists is the ninth problem on Steve Smale's 1998 list of open problems for the century. Strongly polynomial algorithms were known for special cases, such as Tardos's 1986 method for matrices with small entries, but not for linear programming in general.</p>"
+   },
+   {
+    "heading": "What the first manuscript claims",
+    "html": "<p>OpenAI released <a href=\"https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Strongly-polynomial-linear-programming-November-24-2026/paper.pdf\">Strongly polynomial linear programming</a> on 24 November 2026. Its <a href=\"https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/history.md\">release notes</a> say it gives a deterministic strongly polynomial algorithm, \"answering Smale's ninth problem\".</p><p>According to <a href=\"https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/380.md\">OpenAI's scope document</a>, fixed programs on a rational-arithmetic machine solve both feasibility and optimization for m constraints and d variables. The instruction count is polynomial in m + d, and every stored number has a bit length polynomial in the input size. The algorithm returns a solution or a certificate: a Farkas certificate of infeasibility, matching primal and dual optima, or a ray along which the objective improves without limit.</p>"
+   },
+   {
+    "heading": "The companion manuscript: the polynomial Hirsch conjecture",
+    "html": "<p>A <a href=\"https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Superpolynomial-graph-diameter-of-simple-polytopes-November-24-2026/paper.pdf\">second manuscript</a> claims a family of simple rational polytopes whose edge diameter eventually exceeds every fixed polynomial in their number of facets. That would disprove the polynomial Hirsch conjecture, which predicted that any two vertices of a polytope can be joined by a polynomially short path along its edges. The original, stronger Hirsch conjecture was disproved by Francisco Santos in 2010; the best proven upper bounds on diameter have been quasi-polynomial.</p><p>The scope document adds that the minimizing and maximizing vertices of a chosen objective are themselves superpolynomially far apart. If correct, no edge-following method, such as the simplex method, could be guaranteed to solve these instances in polynomially many steps from every starting vertex.</p>"
+   },
+   {
+    "heading": "Why the pair matters, and what it does not mean",
+    "html": "<p>Together the two papers tell a consistent story. Linear programming would be strongly polynomial, but not by walking along edges, because some polytopes are too wide for that. If both hold, they settle two central questions in optimization theory in one release.</p><p>The claims are theoretical. The papers do not report an implementation, a benchmark or faster solving of real problems; practical solvers already handle very large programs well. The arithmetic count is strongly polynomial, but the numbers being stored still grow with the input's bit length, within the stated polynomial bound.</p>"
+   },
+   {
+    "heading": "Lean scope and AI attribution",
+    "html": "<p>OpenAI released Lean statements for both claims. The scope document maps the instruction-count bounds and the feasibility and optimization results to <a href=\"https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LinearProgramming.lean\">LinearProgramming.lean</a>, and the Hirsch results to <a href=\"https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean\">Hirsch.lean</a>. A formal statement still has to be checked against the intended theorem. Kingy reviewed the documented scope; it did not rebuild the formal proofs, run the algorithm or audit the papers.</p><p>OpenAI presents the manuscripts as output of its internal mathematics research model and credits them to OpenAI. The release notes name no model version and no external reviewers for these papers.</p>"
+   },
+   {
+    "heading": "Current status and what would change it",
+    "html": "<p>Both claims are provisional and unrefereed. Kingy located no independent assessment of either. The record was added on 24 November 2026, the day of release. The same release included the claim that the <a href=\"https://kingy.ai/blog/openai-matrix-multiplication-exponent-nine-fourths/\">matrix multiplication exponent is nine fourths</a>; a shared release date does not give the results a shared verdict.</p><p>Each of these would add a different kind of evidence: an independent rebuild of the Lean files that checks the formal statements match the papers, a specialist report from optimization or polyhedral-combinatorics researchers, a correction, or a journal decision. See the <a href=\"https://kingy.ai/mathematics-science-breakthrough-tracker/#methodology\">tracker's evidence standards</a> for how each is weighed.</p>"
+   }
+  ]
+ }
+}

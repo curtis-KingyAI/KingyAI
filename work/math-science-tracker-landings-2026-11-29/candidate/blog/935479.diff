@@ -1,0 +1,10 @@
+--- 935479-before
++++ 935479-candidate
+@@ -45,6 +45,7 @@
+ <p>The <a href="https://github.com/openai/math/blob/7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a/history.md">same release history</a> records fixes to some Comparator configurations and improvements to some Lean formalizations. Readers comparing verification reports should check which repository version each report examined.</p>
+ 
+ <p>In the sources reviewed for this update, we did not locate a completed independent evaluation of these three headline claims. We did not run the Lean checking procedure.</p>
++<p>For a current follow-up to the claims discussed here, see the <a href="https://kingy.ai/mathematics-science-breakthrough-tracker/">Mathematics and Science Breakthrough Tracker</a> for reported status and supporting sources.</p>
+ 
+ <h2 id="three-results">Three results, with different evidence behind them</h2>
+ 
