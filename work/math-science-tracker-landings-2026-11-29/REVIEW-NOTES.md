@@ -74,6 +74,15 @@ Re-check before release. The claim is new and changing fast:
 
 Image: crop the title and abstract from page 1 of the Hexagon PDF (`credit_url`). Hexagon lists the preprint as CC BY 4.0.
 
+**Revised 1 December** to follow tracker record v3 (dataset `2026-12-01.2`). I read both new items directly:
+
+- **Issue #2 (30 November):** GitHub user MJIFmc, unaffiliated, reports rebuilding at `c578e9b` and confirming that all seven theorems depend only on the three literature axioms plus Lean's standard three. Public logs are at `MJIFmc/erh-totally-real-verification`. They say explicitly that this does not check the three cited theorems or the faithfulness of their transcription.
+- **PR #3 (30 November, unmerged):** fixes the issue #1 documentation contradiction and adds a small proved lemma that the discriminant term is nonnegative. The tracker calls it a "discriminant-term correction proposal"; it corrects documentation, not mathematics, and does not change the axioms.
+
+The landing now replaces "build reported by Axiom itself / no independent verification" with the outside build report and its limits. It notes the unmerged fix, and drops "an independent build" from the list of future evidence ("a further independent build" remains). It is now 808 words. All three new links return 200.
+
+
+
 `validate_candidate.py` now needs six expected pages. After release, the records sitemap should list six URLs once all three new landings pass review.
 
 ## Landing images (prepared 29 November, not uploaded)
