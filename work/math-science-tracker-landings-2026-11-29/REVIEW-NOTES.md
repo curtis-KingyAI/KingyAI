@@ -85,6 +85,46 @@ The landing now replaces "build reported by Axiom itself / no independent verifi
 
 `validate_candidate.py` now needs six expected pages. After release, the records sitemap should list six URLs once all three new landings pass review.
 
+## Fourth landing: OpenAI's prime gap claims (added after PR #24 was opened)
+
+| File | Change |
+|---|---|
+| `candidate/primegaps-landing-entry.json` | New. The draft landing on its own (710 words, six sections). |
+| `candidate/breakthrough-landings-v1.json` | Entry merged in under `math-prime-gap-186-bound-2026`. |
+| `candidate/breakthrough-landings.php` | ID added; the list now names seven records. |
+
+One landing covers both GPT-6 Astra prime-gap records. The 186 short-gap record is the main subject. The long-gap result gets its own section, with a link to its record (`math-long-prime-gaps-iterated-log-bound-2026`).
+
+**The tracker records are stale.** Both were last checked on 7 September. On 29 November I checked:
+
+- **Repositories:** `openai/PrimeGaps186` and `openai/LongGapsBetweenPrimes` are unchanged since 2 and 3 September, and neither has any issues. Links are pinned to `61340d0b74163003b32756bb16e91d9209a5e330` and `03a1190d0bc5502d9f54eeb60ad3e45e22b0df0b`.
+- **Independent review:** a web search found no independent assessment. One wiki page claims nine external mathematicians validated the result, but no other source supports that, and the landing does not repeat it.
+- **Rival results:** MathWorld's Bounded Gaps Between Primes entry (last updated 29 November) lists five claimed improvements on 246, made between 30 August and 3 September. They are 240 (Stadlmann), 240 (H. Zhang / GPT-5.6 Sol), 236 (Kintali), 212 (Charton et al. / AxiomProver) and 186 (OpenAI). The tracker has no records for the first four. The landing cites MathWorld's table for them.
+
+**Suggested tracker-record update (not made here):**
+
+- Both records should get a new revision with a 29 November check date.
+- The 186 record says it improves "a concurrent 240 result". It should mention the 236 and 212 claims as well.
+- The long-gap record's "resisted improvement for more than 80 years" repeats OpenAI's framing. Ford, Green, Konyagin, Maynard and Tao had already improved Rankin's bound, and so had GPT-5.6 Sol. The landing states the smaller gain over the best earlier bound.
+
+**Fact-check these background sentences:**
+
+- Zhang 2013 at 70 million, Maynard and Tao, and Polymath at 246 "for over a decade". The figures come from the paper; the years are background.
+- Rankin's bound dates from 1938, and Robert Rankin is the author's full name.
+- Maynard and, independently, Ford–Green–Konyagin–Tao improved Rankin in 2014.
+- "The gain over the best earlier bound still grows without limit". This follows from comparing the paper's bound with the GPT-5.6 Sol bound the paper cites. A specialist should confirm the wording.
+
+**Image (needs a decision):**
+
+- **What I used:** `image-qa/primegaps-source-certificate.png` (1290×455, SHA-256 `9f326f1f58293517eb6026bf6f82ef5cf62a0e14ba12502a1bfe0c966b5a73a6`). It is the title and abstract of OpenAI's *Numerical certificate for prime gaps at most 186*, from the Apache-licensed `PrimeGaps186` repository.
+- **Why not the main paper:** both main papers are hosted on cdn.openai.com with no license stated, so I did not crop them.
+- **No figures exist:** neither paper nor the certificate contains a figure, only text and number tables.
+- **Duplicate check:** the nearest match is dHash 14, against the live ETH image. That passes the 12 threshold, but it is the closest of any new image, because both use the same typeset style. This would be a fifth text crop out of seven landings.
+- **Decision (29 November 2026): Curtis approved the certificate crop** as this landing's image. Asking OpenAI for permission to use a crop of the main paper, or holding the landing, were considered and set aside. The standard image QA still applies at release: contact sheet, rendered-preview check, and a fresh duplicate check against the current feed.
+- **Tracker records updated (cleared 1 December):** the 1 December scheduled refresh (dataset `2026-12-01.2`) added `math-prime-gap-186-bound-2026.v2` and `math-long-prime-gaps-iterated-log-bound-2026.v2`. Checked against this landing on 1 December: v2 lists the 240/240/236/212 rivals via MathWorld and keeps the conditional-Lean limits, and v2 of the long-gap record corrects the comparison to "log log X over Rankin, smaller over later bounds". Both now match the landing text. No landing change was needed. This landing can go to review as its own PR, separate from PR #24.
+
+`validate_candidate.py` would need seven expected pages if this landing ships with the other three.
+
 ## Landing images (prepared 29 November, not uploaded)
 
 Everything is in `image-qa/`. The contact sheet is `image-qa/landing-images-contact-sheet.png`. Each crop is the title and abstract from page 1 of the PDF named in that entry's `credit_url`, rendered at 220 dpi with `pdftoppm`. No text was retyped, recoloured or rearranged.
